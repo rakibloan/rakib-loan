@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -6,178 +5,197 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rakib Loan</title>
 <style>
-body{margin:0;font-family:Arial;background:#f1f5f9;color:#172554}
-header{background:#075985;color:white;padding:20px;text-align:center}
-.card{background:white;margin:15px;padding:20px;border-radius:14px}
-input{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
+header{background:#075985;color:white;padding:22px;text-align:center}
+.card{background:white;margin:15px;padding:20px;border-radius:14px;box-shadow:0 2px 8px #0001}
+input{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccc;border-radius:8px;font-size:16px}
 button{width:100%;padding:13px;margin:6px 0;background:#0284c7;color:white;border:0;border-radius:8px;font-size:16px}
 .secondary{background:#475569}
-nav{display:flex;gap:5px;margin:10px}
-nav button{font-size:13px;padding:12px 5px}
 .hidden{display:none}
-.status{background:#e0f2fe;padding:15px;border-radius:10px}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:12px}
+.status{background:#e0f2fe;padding:14px;border-radius:10px}
+.small{font-size:13px;color:#64748b;line-height:1.6}
 </style>
 </head>
 <body>
 
 <header>
 <h1>Rakib Loan</h1>
-<p>সহজ ও নিরাপদ ঋণ আবেদন</p>
+<p>ঋণের আবেদন ও তথ্য</p>
 </header>
 
 <div class="card" id="authBox">
-<h2>অ্যাকাউন্ট / লগইন</h2>
+<h2>অ্যাকাউন্ট খুলুন / লগইন</h2>
 <label>ইমেইল</label>
 <input id="email" type="email" placeholder="আপনার ইমেইল">
 <label>পাসওয়ার্ড</label>
-<input id="password" type="password" placeholder="পাসওয়ার্ড">
+<input id="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
 <button id="registerBtn">নতুন অ্যাকাউন্ট খুলুন</button>
 <button id="loginBtn" class="secondary">লগইন করুন</button>
 </div>
 
 <div id="appBox" class="hidden">
+
 <nav>
 <button id="homeBtn">হোম</button>
+<button id="applyPageBtn">ঋণের আবেদন</button>
 <button id="myAppBtn">আমার আবেদন</button>
 <button id="profileBtn">প্রোফাইল</button>
-<button id="logoutBtn" class="secondary">লগআউট</button>
 </nav>
 
 <div class="card" id="homePage">
 <h2>স্বাগতম Rakib Loan-এ</h2>
-<p>আপনার অ্যাকাউন্টে স্বাগতম।</p>
-<p>এখান থেকে আপনার ঋণের আবেদন দেখতে পারবেন।</p>
-<div id="homeStatus" class="status"></div>
+<p>আপনার ঋণের আবেদন এখানে পরিচালনা করুন।</p>
+<div id="homeStatus" class="status">তথ্য লোড হচ্ছে...</div>
+</div>
+
+<div class="card hidden" id="applyPage">
+<h2>ঋণের আবেদন</h2>
+<p>আবেদনের পর তথ্য যাচাই করা হবে। ঋণ অনুমোদন নিশ্চিত নয়।</p>
+
+<label>আপনার নাম</label>
+<input id="name" placeholder="সম্পূর্ণ নাম">
+
+<label>মোবাইল নম্বর</label>
+<input id="phone" type="tel" placeholder="01XXXXXXXXX">
+
+<label>ঋণের পরিমাণ (টাকা)</label>
+<input id="amount" type="number" value="5000">
+
+<label>ঋণের উদ্দেশ্য</label>
+<input id="purpose" placeholder="কেন ঋণ নিতে চান?">
+
+<button id="applyBtn">আবেদন জমা দিন</button>
+<p class="small">কোনো অগ্রিম টাকা পাঠাবেন না। বৈধ ফি থাকলে তা লিখিতভাবে জানানো হবে।</p>
 </div>
 
 <div class="card hidden" id="applicationPage">
 <h2>আমার আবেদন</h2>
-<div id="applicationDetails"></div>
+<div id="applicationDetails">এখনো আবেদন জমা হয়নি।</div>
 </div>
 
 <div class="card hidden" id="profilePage">
 <h2>আমার প্রোফাইল</h2>
 <p id="profileEmail"></p>
+<button id="logoutBtn" class="secondary">লগআউট</button>
 </div>
 
-<div class="card hidden" id="applyPage">
-<h2>ঋণের আবেদন ফরম</h2>
-<label>আপনার নাম</label>
-<input id="name" placeholder="সম্পূর্ণ নাম">
-<label>মোবাইল নম্বর</label>
-<input id="phone" type="tel" placeholder="01XXXXXXXXX">
-<label>ঋণের পরিমাণ (টাকা)</label>
-<input id="amount" type="number" placeholder="যেমন 5000">
-<label>ঋণের উদ্দেশ্য</label>
-<input id="purpose" placeholder="কেন ঋণ নিতে চান?">
-<button id="applyBtn">আবেদন জমা দিন</button>
+<div class="card">
+<h2>যোগাযোগের তথ্য</h2>
+<p><b>রকেট নম্বর:</b> 01880-890459</p>
+<p class="small">এই নম্বরটি আপাতত যোগাযোগের তথ্য হিসেবে দেখানো হচ্ছে। ঋণ বা কিস্তির টাকা পাঠানোর আগে প্রতিষ্ঠানের বৈধতা ও লিখিত নির্দেশনা যাচাই করুন।</p>
 </div>
+
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
 import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, onAuthStateChanged, signOut
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,onAuthStateChanged,signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 import {
- getFirestore, doc, setDoc, getDoc, serverTimestamp
+ getFirestore,doc,setDoc,getDoc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-const firebaseConfig = {
- apiKey: "AIzaSyDX2Vdvm396GixMlqcPth7-31qlWOeWGIo",
- authDomain: "rakib-loan.firebaseapp.com",
- projectId: "rakib-loan",
- storageBucket: "rakib-loan.firebasestorage.app",
- messagingSenderId: "813360973102",
- appId: "1:813360973102:web:e35634d6cb0e44d48766bf"
+const firebaseConfig={
+ apiKey:"AIzaSyDX2Vdvm396GixMlqcPth7-31qlWOeWGIo",
+ authDomain:"rakib-loan.firebaseapp.com",
+ projectId:"rakib-loan",
+ storageBucket:"rakib-loan.firebasestorage.app",
+ messagingSenderId:"813360973102",
+ appId:"1:813360973102:web:e35634d6cb0e44d48766bf"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-const $ = id => document.getElementById(id);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
 
-function showPage(page) {
- ["homePage","applicationPage","profilePage","applyPage"]
- .forEach(id => $(id).classList.add("hidden"));
- $(page).classList.remove("hidden");
+function showPage(id){
+ ["homePage","applyPage","applicationPage","profilePage"]
+ .forEach(p=>$(p).classList.add("hidden"));
+ $(id).classList.remove("hidden");
 }
 
-$("registerBtn").onclick = async () => {
- try {
+$("registerBtn").onclick=async()=>{
+ try{
   await createUserWithEmailAndPassword(
    auth,$("email").value.trim(),$("password").value
   );
   alert("অ্যাকাউন্ট তৈরি হয়েছে!");
- } catch(e) { alert("সমস্যা: "+e.message); }
+ }catch(e){alert("সমস্যা: "+e.message);}
 };
 
-$("loginBtn").onclick = async () => {
- try {
+$("loginBtn").onclick=async()=>{
+ try{
   await signInWithEmailAndPassword(
    auth,$("email").value.trim(),$("password").value
   );
- } catch(e) { alert("সমস্যা: "+e.message); }
+ }catch(e){alert("লগইন সমস্যা: "+e.message);}
 };
 
-async function loadDashboard(user) {
+async function loadDashboard(user){
  $("authBox").classList.add("hidden");
  $("appBox").classList.remove("hidden");
- $("profileEmail").textContent = "ইমেইল: "+user.email;
+ $("profileEmail").textContent="ইমেইল: "+user.email;
 
- try {
-  const ref = doc(db,"applications",user.uid);
-  const result = await getDoc(ref);
+ try{
+  const result=await getDoc(doc(db,"applications",user.uid));
 
-  if(result.exists()) {
-   const data = result.data();
-   $("homeStatus").textContent = "আপনার আবেদন গ্রহণ করা হয়েছে। বর্তমান অবস্থা: "+data.status;
-   $("applicationDetails").textContent =
-    "নাম: "+data.name+
-    " | ঋণের পরিমাণ: "+data.amount+
-    " টাকা | অবস্থা: "+data.status;
-   showPage("homePage");
-  } else {
-   $("homeStatus").textContent = "আপনি এখনো কোনো আবেদন করেননি।";
-   showPage("applyPage");
+  if(result.exists()){
+   const d=result.data();
+   $("homeStatus").textContent="আপনার আবেদন জমা হয়েছে। অবস্থা: "+d.status;
+   $("applicationDetails").innerHTML=
+    "নাম: "+d.name+"<br>"+
+    "মোবাইল: "+d.phone+"<br>"+
+    "ঋণের পরিমাণ: "+d.amount+" টাকা<br>"+
+    "উদ্দেশ্য: "+d.purpose+"<br>"+
+    "আবেদনের অবস্থা: "+d.status;
+   $("applyPageBtn").disabled=true;
+   $("applyPageBtn").textContent="আবেদন জমা হয়েছে";
+  }else{
+   $("homeStatus").textContent="আপনি এখনো আবেদন করেননি।";
+   $("applicationDetails").textContent="এখনো কোনো আবেদন জমা হয়নি।";
+   $("applyPageBtn").disabled=false;
+   $("applyPageBtn").textContent="ঋণের আবেদন";
   }
- } catch(e) {
-  alert("তথ্য লোড হয়নি: "+e.message);
+ }catch(e){
+  $("homeStatus").textContent="তথ্য লোড হয়নি: "+e.message;
  }
 }
 
-onAuthStateChanged(auth,user => {
- if(user) {
-  loadDashboard(user);
- } else {
+onAuthStateChanged(auth,user=>{
+ if(user) loadDashboard(user);
+ else{
   $("authBox").classList.remove("hidden");
   $("appBox").classList.add("hidden");
  }
 });
 
-$("homeBtn").onclick = () => showPage("homePage");
-$("myAppBtn").onclick = () => showPage("applicationPage");
-$("profileBtn").onclick = () => showPage("profilePage");
-$("logoutBtn").onclick = () => signOut(auth);
+$("homeBtn").onclick=()=>showPage("homePage");
+$("applyPageBtn").onclick=()=>showPage("applyPage");
+$("myAppBtn").onclick=()=>showPage("applicationPage");
+$("profileBtn").onclick=()=>showPage("profilePage");
+$("logoutBtn").onclick=()=>signOut(auth);
 
-$("applyBtn").onclick = async () => {
- const user = auth.currentUser;
- const name = $("name").value.trim();
- const phone = $("phone").value.trim();
- const amount = Number($("amount").value);
- const purpose = $("purpose").value.trim();
+$("applyBtn").onclick=async()=>{
+ const user=auth.currentUser;
+ const name=$("name").value.trim();
+ const phone=$("phone").value.trim();
+ const amount=Number($("amount").value);
+ const purpose=$("purpose").value.trim();
 
- if(!user) return alert("আগে লগইন করুন");
-
- if(!name || !/^01[0-9]{9}$/.test(phone) ||
- !amount || amount<=0 || !purpose) {
+ if(!user)return alert("আগে লগইন করুন");
+ if(!name||!/^01[0-9]{9}$/.test(phone)||
+ !amount||amount<=0||!purpose){
   return alert("সব তথ্য সঠিকভাবে পূরণ করুন");
  }
 
- try {
+ try{
   await setDoc(doc(db,"applications",user.uid),{
    name,phone,amount,purpose,
    email:user.email,
@@ -186,10 +204,11 @@ $("applyBtn").onclick = async () => {
   });
   alert("আপনার আবেদন জমা হয়েছে!");
   await loadDashboard(user);
- } catch(e) {
+  showPage("homePage");
+ }catch(e){
   alert("আবেদন জমা হয়নি: "+e.message);
  }
 };
 </script>
 </body>
-</html>
+ </html>
