@@ -1,1 +1,162 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rakib Loan</title>
+<style>
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#172554}
+header{background:#075985;color:white;padding:22px;text-align:center}
+.card{background:white;margin:16px;padding:20px;border-radius:14px}
+input{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:13px;margin:6px 0;background:#0284c7;color:white;border:0;border-radius:8px;font-size:16px}
+button.secondary{background:#475569}
+.hidden{display:none}
+</style>
+</head>
+<body>
 
+<header>
+<h1>Rakib Loan</h1>
+<p>সহজ ও নিরাপদ ঋণ আবেদন</p>
+</header>
+
+<div class="card" id="authBox">
+<h2>অ্যাকাউন্ট খুলুন / লগইন</h2>
+<label>ইমেইল</label>
+<input id="email" type="email" placeholder="আপনার ইমেইল" required>
+<label>পাসওয়ার্ড</label>
+<input id="password" type="password" placeholder="কমপক্ষে ৬ অক্ষর" required>
+<button id="registerBtn">নতুন অ্যাকাউন্ট খুলুন</button>
+<button id="loginBtn" class="secondary">লগইন করুন</button>
+</div>
+
+<div class="card hidden" id="appBox">
+<h2>ঋণের আবেদন ফরম</h2>
+<p id="userInfo"></p>
+
+<label>আপনার নাম</label>
+<input id="name" placeholder="সম্পূর্ণ নাম">
+
+<label>মোবাইল নম্বর</label>
+<input id="phone" type="tel" placeholder="01XXXXXXXXX">
+
+<label>ঋণের পরিমাণ (টাকা)</label>
+<input id="amount" type="number" placeholder="যেমন 5000">
+
+<label>ঋণের উদ্দেশ্য</label>
+<input id="purpose" placeholder="কেন ঋণ নিতে চান?">
+
+<button id="applyBtn">আবেদন জমা দিন</button>
+<button id="logoutBtn" class="secondary">লগআউট</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ setDoc,
+ getDoc,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDX2Vdvm396GixMlqcPth7-31qlWOeWGIo",
+ authDomain: "rakib-loan.firebaseapp.com",
+ projectId: "rakib-loan",
+ storageBucket: "rakib-loan.firebasestorage.app",
+ messagingSenderId: "813360973102",
+ appId: "1:813360973102:web:e35634d6cb0e44d48766bf"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+$("registerBtn").onclick = async () => {
+ try {
+  await createUserWithEmailAndPassword(
+   auth, $("email").value, $("password").value
+  );
+  alert("অ্যাকাউন্ট তৈরি হয়েছে!");
+ } catch(e) {
+  alert("সমস্যা: " + e.message);
+ }
+};
+
+$("loginBtn").onclick = async () => {
+ try {
+  await signInWithEmailAndPassword(
+   auth, $("email").value, $("password").value
+  );
+ } catch(e) {
+  alert("সমস্যা: " + e.message);
+ }
+};
+
+onAuthStateChanged(auth, async user => {
+ if(user) {
+  $("authBox").classList.add("hidden");
+  $("appBox").classList.remove("hidden");
+  $("userInfo").textContent = "লগইন: " + user.email;
+
+  const oldApp = await getDoc(doc(db,"applications",user.uid));
+  if(oldApp.exists()) {
+   $("applyBtn").disabled = true;
+   $("applyBtn").textContent = "আপনার আবেদন জমা হয়েছে";
+  } else {
+   $("applyBtn").disabled = false;
+   $("applyBtn").textContent = "আবেদন জমা দিন";
+  }
+ } else {
+  $("authBox").classList.remove("hidden");
+  $("appBox").classList.add("hidden");
+ }
+});
+
+$("applyBtn").onclick = async () => {
+ const user = auth.currentUser;
+ if(!user) return alert("আগে লগইন করুন");
+
+ const name = $("name").value.trim();
+ const phone = $("phone").value.trim();
+ const amount = Number($("amount").value);
+ const purpose = $("purpose").value.trim();
+
+ if(!name || !/^01[0-9]{9}$/.test(phone) ||
+    !amount || amount <= 0 || !purpose) {
+  return alert("সব তথ্য সঠিকভাবে পূরণ করুন");
+ }
+
+ try {
+  await setDoc(doc(db,"applications",user.uid), {
+   name, phone, amount, purpose,
+   email: user.email,
+   status: "pending",
+   createdAt: serverTimestamp()
+  });
+
+  alert("আপনার আবেদন জমা হয়েছে!");
+  $("applyBtn").disabled = true;
+  $("applyBtn").textContent = "আবেদন জমা হয়েছে";
+ } catch(e) {
+  alert("আবেদন জমা হয়নি: " + e.message);
+ }
+};
+
+$("logoutBtn").onclick = () => signOut(auth);
+</script>
+</body>
+  </html>
