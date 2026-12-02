@@ -3,152 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1055d8">
+<meta name="theme-color" content="#1249ad">
 <title>Robi Loan</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fc;color:#17243c;font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#073b9c,#1769ee);color:white;padding:25px 18px 38px;border-radius:0 0 28px 28px}
-.top{max-width:900px;margin:auto}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:48px;height:48px;border-radius:15px;background:white;color:#1259d5;display:grid;place-items:center;font-size:25px;font-weight:bold}
-.brand h1{font-size:23px;margin:0}
-.brand small{opacity:.8}
-.hero{padding:28px 0 5px}
-.hero h2{font-size:27px;line-height:1.35;margin:0 0 10px}
-.hero p{line-height:1.7;color:#e1ebff;margin:0}
-main{max-width:900px;margin:-12px auto 30px;padding:0 15px}
-.card{background:white;border-radius:19px;padding:20px;margin-bottom:16px;box-shadow:0 5px 22px #142b5010}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.action{background:#edf4ff;border:1px solid #dce9ff;border-radius:15px;padding:17px 10px;text-align:center;color:#1455bd;font-weight:bold}
-.action span{display:block;font-size:24px;margin-bottom:8px}
-h3{margin:0 0 16px;font-size:19px}
-input,textarea{width:100%;padding:14px;margin:7px 0 12px;border:1px solid #d8e0ec;border-radius:11px;font-size:15px;background:#fbfcff;outline:none}
-input:focus,textarea:focus{border-color:#1769ee}
-textarea{min-height:85px;resize:vertical}
-button{width:100%;border:0;border-radius:11px;padding:14px;background:#155fe0;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin:5px 0}
+header{background:linear-gradient(135deg,#102d70,#1769ee);color:white;padding:25px 18px 32px;border-radius:0 0 26px 26px}
+header h1{font-size:28px;margin:0}
+header p{color:#dce8ff;margin:8px 0 0;font-size:14px}
+main{max-width:650px;margin:20px auto;padding:0 14px 35px}
+.card{background:white;border-radius:18px;padding:19px;margin-bottom:16px;box-shadow:0 5px 22px #122b5010}
+h2{font-size:20px;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 13px}
+input,textarea{width:100%;padding:14px;border:1px solid #dce4f0;border-radius:11px;margin:7px 0 14px;font-size:15px;background:#fbfcff}
+textarea{min-height:90px}
+button{border:0;border-radius:11px;padding:14px;background:#155eef;color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.6}
-.secondary{background:#eaf1ff;color:#1555bd}
-.danger{background:#fff0f0;color:#c62828}
+.secondary{background:#eaf1ff;color:#155eef}
+.danger{background:#e5484d}
+.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .hidden{display:none!important}
-.note{font-size:13px;line-height:1.7;color:#64748b}
-.info{background:#edf5ff;padding:14px;border-radius:12px;line-height:1.7;font-size:14px}
-.status{font-weight:bold;color:#1555bd}
-.item{padding:15px;border:1px solid #e1e8f2;border-radius:13px;margin:12px 0;line-height:1.8;font-size:14px;overflow-wrap:anywhere}
-footer{text-align:center;padding:20px;color:#78869d;font-size:12px}
-#message{font-size:14px;color:#1455bd;line-height:1.6}
-@media(min-width:650px){
-.hero h2{font-size:34px}
-.actions{grid-template-columns:repeat(4,1fr)}
-}
+.muted{font-size:13px;color:#77849a}
+.welcome{background:linear-gradient(135deg,#155eef,#4285ff);color:white;border-radius:17px;padding:19px;margin-bottom:16px}
+.welcome h2{margin-bottom:6px}
+.welcome p{margin:0;color:#e5eeff;font-size:13px}
+.feature{background:#f3f7ff;border-radius:13px;padding:15px;text-align:center;color:#155eef;font-weight:bold}
+.info{background:#f1f5ff;padding:15px;border-radius:12px;text-align:center;font-size:13px;color:#53647e}
+.info b{display:block;font-size:22px;color:#155eef;margin-top:7px}
+.application{border:1px solid #e3eaf5;padding:14px;border-radius:12px;margin:12px 0}
+.application p{font-size:14px;margin:8px 0;overflow-wrap:anywhere}
+.status{display:inline-block;padding:6px 11px;border-radius:20px;background:#fff0c7;color:#966000;font-size:12px;font-weight:bold}
+.status.approved{background:#dcfce7;color:#16803d}
+.status.rejected{background:#fee2e2;color:#c52b2b}
+.notice{background:#fff8e7;color:#795a13;padding:13px;border-radius:11px;font-size:13px;line-height:1.6}
+.whatsapp{display:block;text-align:center;text-decoration:none;background:#16a34a;color:white;padding:14px;border-radius:11px;font-weight:bold}
+#message{display:none;padding:12px;border-radius:10px;margin-bottom:12px;font-size:14px}
+footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 </style>
 </head>
 <body>
 
 <header>
-<div class="top">
- <div class="brand">
-  <div class="logo">R</div>
-  <div>
-   <h1>Robi Loan</h1>
-   <small>সহজ আবেদন, স্বচ্ছ তথ্য</small>
-  </div>
- </div>
- <div class="hero">
-  <h2>আপনার প্রয়োজনের কথা<br>জানান সহজেই</h2>
-  <p>সহজ অনলাইন আবেদন এবং আবেদনের অবস্থা দেখার সুবিধা।</p>
- </div>
-</div>
+<h1>🏦 Robi Loan</h1>
+<p>সহজে আবেদন করুন • আবেদনের অবস্থা দেখুন</p>
 </header>
 
 <main>
+<div id="message"></div>
 
-<div class="card">
- <div class="actions">
-  <div class="action" onclick="showSection('applicationArea')">
-   <span>📝</span>আবেদন করুন
-  </div>
-  <div class="action" onclick="showSection('myArea')">
-   <span>📋</span>আমার আবেদন
-  </div>
-  <div class="action" onclick="showSection('authCard')">
-   <span>👤</span>অ্যাকাউন্ট
-  </div>
-  <div class="action" onclick="showSection('contactArea')">
-   <span>💬</span>যোগাযোগ
-  </div>
- </div>
+<!-- Login page -->
+<section class="card" id="authArea">
+<h2>আপনাকে স্বাগতম 👋</h2>
+<p class="muted">আপনার অ্যাকাউন্টে প্রবেশ করুন অথবা নতুন অ্যাকাউন্ট খুলুন।</p>
+<label>ইমেইল ঠিকানা</label>
+<input id="email" type="email" placeholder="আপনার ইমেইল">
+<label>পাসওয়ার্ড</label>
+<input id="password" type="password" placeholder="পাসওয়ার্ড">
+<div class="actions">
+<button id="signupBtn">অ্যাকাউন্ট খুলুন</button>
+<button id="loginBtn" class="secondary">লগইন</button>
 </div>
+</section>
 
-<div class="card" id="authCard">
- <h3>🔐 অ্যাকাউন্টে প্রবেশ</h3>
- <div id="authArea">
-  <input id="email" type="email" placeholder="ইমেইল ঠিকানা">
-  <input id="password" type="password" placeholder="পাসওয়ার্ড">
-  <button id="signupBtn">নতুন অ্যাকাউন্ট তৈরি</button>
-  <button id="loginBtn" class="secondary">লগইন</button>
- </div>
- <div id="userArea" class="hidden">
-  <div class="info">আপনি লগইন করেছেন: <b id="userInfo"></b></div>
-  <button id="logoutBtn" class="secondary">লগআউট</button>
- </div>
- <p id="message"></p>
-</div>
-
-<div id="applicationArea" class="card hidden">
- <h3>📝 ঋণের আবেদন</h3>
- <p class="note">এটি বর্তমানে পরীক্ষামূলক আবেদন ব্যবস্থা। অনুমোদিত ঋণদাতার লিখিত অনুমতি ছাড়া ঋণ বিতরণ করা হয় না।</p>
- <input id="name" placeholder="আপনার নাম">
- <input id="phone" type="tel" placeholder="মোবাইল নম্বর">
- <input id="amount" type="number" min="1" placeholder="কত টাকা প্রয়োজন?">
- <textarea id="purpose" placeholder="ঋণের কারণ লিখুন"></textarea>
- <button id="applyBtn">আবেদন জমা দিন</button>
-</div>
-
-<div id="myArea" class="card hidden">
- <h3>📋 আমার আবেদন</h3>
- <div id="myApplication" class="info">লগইন করে আবেদন দেখুন।</div>
-</div>
-
-<div id="adminArea" class="card hidden">
- <h3>🛡️ Admin Dashboard</h3>
- <div id="adminList">আবেদন লোড হচ্ছে...</div>
-</div>
-
-<div id="contactArea" class="card">
- <h3>💬 যোগাযোগ</h3>
- <p class="info">WhatsApp: 01961746587</p>
- <p class="note">WhatsApp-এ মেসেজ পাঠালে আপনাকে নিজে Send চাপতে হবে।</p>
+<!-- Logged in customer page -->
+<section id="userArea" class="hidden">
+<div class="welcome">
+<h2>স্বাগতম! 👋</h2>
+<p id="userEmail"></p>
 </div>
 
 <div class="card">
- <h3>ℹ️ গুরুত্বপূর্ণ তথ্য</h3>
- <p class="note">Robi Loan-এর এই সংস্করণটি আবেদন ব্যবস্থার পরীক্ষামূলক সংস্করণ। কোনো ঋণ অনুমোদন, বিতরণ বা অর্থ সংগ্রহ চালু নেই। কোনো অগ্রিম ফি দেবেন না। NID, ব্যাংক PIN বা OTP শেয়ার করবেন না।</p>
+<h3>আপনার অ্যাকাউন্ট</h3>
+<p class="muted">আপনি সফলভাবে লগইন করেছেন।</p>
+<button id="logoutBtn" class="secondary">লগআউট</button>
 </div>
 
+<div class="card">
+<h2>📝 লোনের আবেদন</h2>
+<p class="muted">নিচের তথ্য দিয়ে আবেদন জমা দিন।</p>
+<form id="applicationForm">
+<label>আপনার নাম</label>
+<input id="fullName" required maxlength="80" placeholder="সম্পূর্ণ নাম">
+<label>মোবাইল নম্বর</label>
+<input id="phone" required type="tel" maxlength="20" placeholder="01XXXXXXXXX">
+<label>কত টাকা প্রয়োজন?</label>
+<input id="amount" required type="number" min="1" max="10000000" placeholder="টাকার পরিমাণ">
+<label>আবেদনের কারণ</label>
+<textarea id="reason" required maxlength="500" placeholder="কেন লোন প্রয়োজন লিখুন"></textarea>
+<button id="submitApplication" type="submit">আবেদন জমা দিন</button>
+</form>
+<div class="notice">আবেদন জমা দিলেই লোন অনুমোদিত হয় না। কর্তৃপক্ষ যাচাই করে সিদ্ধান্ত জানাবে।</div>
+</div>
+
+<div class="card">
+<h3>📄 আমার আবেদন</h3>
+<div id="myApplication">আবেদনের তথ্য লোড হচ্ছে...</div>
+</div>
+</section>
+
+<!-- Admin page -->
+<section id="adminArea" class="hidden">
+<div class="welcome">
+<h2>🛡️ Admin Dashboard</h2>
+<p>Robi Loan আবেদন ব্যবস্থাপনা</p>
+</div>
+
+<div class="card">
+<h3>আবেদনের হিসাব</h3>
+<div class="actions">
+<div class="info">মোট আবেদন<b id="totalApps">০</b></div>
+<div class="info">অপেক্ষমাণ<b id="pendingApps">০</b></div>
+<div class="info">গৃহীত আবেদন<b id="approvedApps">০</b></div>
+<div class="info">বাতিল আবেদন<b id="rejectedApps">০</b></div>
+<div class="info" style="grid-column:1/-1">মোট চাওয়া টাকা<b id="totalRequested">৳০</b></div>
+</div>
+</div>
+
+<div class="card">
+<h3>গ্রাহকদের আবেদন</h3>
+<button id="refreshAdmin" class="secondary">তালিকা রিফ্রেশ করুন</button>
+<div id="adminList">আবেদন লোড হচ্ছে...</div>
+</div>
+</section>
+
+<div class="card">
+<h3>📞 যোগাযোগ</h3>
+<p class="muted">সহায়তার জন্য WhatsApp-এ যোগাযোগ করুন।</p>
+<a class="whatsapp" href="https://wa.me/8801961746587" target="_blank">WhatsApp-এ যোগাযোগ করুন</a>
+</div>
+
+<div class="notice">
+<b>গুরুত্বপূর্ণ:</b> এটি আবেদন গ্রহণ ও ব্যবস্থাপনার ওয়েব অ্যাপ। এটি কোনো ব্যাংকের অফিসিয়াল অ্যাপ নয়। এখানে স্বয়ংক্রিয়ভাবে টাকা প্রদান, উত্তোলন বা কিস্তি গ্রহণের ব্যবস্থা নেই। বাস্তব ঋণ কার্যক্রম শুরুর আগে প্রযোজ্য আইন ও অনুমোদন নিশ্চিত করুন।
+</div>
 </main>
 
 <footer>© Robi Loan</footer>
 
-<script>
-function showSection(id){
- const el=document.getElementById(id);
- if(el){
-  el.classList.remove('hidden');
-  el.scrollIntoView({behavior:'smooth',block:'start'});
- }
-}
-</script>
-
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
- getAuth,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,signOut,onAuthStateChanged
+ getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+ signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
- getFirestore,doc,setDoc,getDoc,collection,
- getDocs,updateDoc,serverTimestamp
+ getFirestore,doc,setDoc,getDoc,collection,getDocs,
+ updateDoc,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
@@ -161,159 +160,234 @@ const firebaseConfig={
  measurementId:"G-LW22SLDG9N"
 };
 
+const ADMIN_UID="sBP7GXEHYSNistNF26Zv77Q4lTN2";
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const ADMIN_UID="sBP7GXEHYSNistNF26Zv77Q4lTN2";
-
 const $=id=>document.getElementById(id);
-function message(t){$("message").textContent=t}
+
+function message(text,error=false){
+ const box=$("message");
+ box.textContent=text;
+ box.style.display="block";
+ box.style.background=error?"#fee2e2":"#dcfce7";
+ box.style.color=error?"#b42318":"#166534";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function money(value){
+ return "৳"+Number(value||0).toLocaleString("en-US");
+}
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ })[c]);
+}
+
+function dateText(value){
+ try{return value.toDate().toLocaleString("bn-BD")}
+ catch{return "তারিখ পাওয়া যায়নি"}
+}
+
 function statusText(s){
- return ({pending:"অপেক্ষমাণ",approved:"গ্রহণ করা হয়েছে",rejected:"বাতিল করা হয়েছে"})[s]||s;
+ if(s==="approved")return "গৃহীত";
+ if(s==="rejected")return "বাতিল";
+ return "অপেক্ষমাণ";
 }
 
 $("signupBtn").onclick=async()=>{
  try{
-  await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+  const email=$("email").value.trim();
+  const password=$("password").value;
+  if(!email||password.length<6){
+   message("সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।",true);
+   return;
+  }
+  await createUserWithEmailAndPassword(auth,email,password);
   message("অ্যাকাউন্ট তৈরি হয়েছে।");
- }catch(e){message("সমস্যা: "+e.message)}
+ }catch(e){message(e.message,true)}
 };
 
 $("loginBtn").onclick=async()=>{
  try{
   await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
   message("লগইন সফল হয়েছে।");
- }catch(e){message("লগইন হয়নি: "+e.message)}
+ }catch(e){message("লগইন করা যায়নি: "+e.message,true)}
 };
 
-$("logoutBtn").onclick=()=>signOut(auth);
+$("logoutBtn").onclick=async()=>{
+ try{
+  await signOut(auth);
+  message("লগআউট হয়েছে।");
+ }catch(e){message(e.message,true)}
+};
 
 onAuthStateChanged(auth,async user=>{
  $("authArea").classList.toggle("hidden",!!user);
- $("userArea").classList.toggle("hidden",!user);
- $("applicationArea").classList.toggle("hidden",!user);
- $("myArea").classList.toggle("hidden",!user);
- $("adminArea").classList.toggle("hidden",!user||user.uid!==ADMIN_UID);
+ $("userArea").classList.add("hidden");
+ $("adminArea").classList.add("hidden");
 
- if(!user){
-  $("userInfo").textContent="";
-  $("myApplication").textContent="লগইন করে আবেদন দেখুন।";
-  return;
+ if(!user)return;
+
+ if(user.uid===ADMIN_UID){
+  $("adminArea").classList.remove("hidden");
+  await loadAdmin();
+ }else{
+  $("userArea").classList.remove("hidden");
+  $("userEmail").textContent=user.email||"";
  }
- $("userInfo").textContent=user.email;
+
  await loadMyApplication(user);
- if(user.uid===ADMIN_UID) await loadAdmin();
 });
 
-$("applyBtn").onclick=async()=>{
+$("applicationForm").addEventListener("submit",async e=>{
+ e.preventDefault();
  const user=auth.currentUser;
- if(!user)return message("আগে লগইন করুন।");
+ if(!user)return message("আগে লগইন করুন।",true);
 
- const name=$("name").value.trim();
- const phone=$("phone").value.trim();
- const amount=Number($("amount").value);
- const purpose=$("purpose").value.trim();
-
- if(!name||!phone||!amount||!purpose)
-  return message("সব ঘর পূরণ করুন।");
- if(amount<=0)return message("টাকার পরিমাণ সঠিক নয়।");
-
- const btn=$("applyBtn");
+ const btn=$("submitApplication");
  btn.disabled=true;
- btn.textContent="জমা হচ্ছে...";
 
  try{
   const ref=doc(db,"applications",user.uid);
   const old=await getDoc(ref);
   if(old.exists()){
-   message("আপনার একটি আবেদন আগে থেকেই রয়েছে।");
+   message("আপনার আগে থেকেই একটি আবেদন জমা আছে।",true);
+   btn.disabled=false;
+   return;
+  }
+
+  const amount=Number($("amount").value);
+  if(!Number.isFinite(amount)||amount<=0){
+   message("সঠিক টাকার পরিমাণ লিখুন।",true);
+   btn.disabled=false;
    return;
   }
 
   await setDoc(ref,{
-   name,phone,amount,purpose,
+   uid:user.uid,
+   email:user.email||"",
+   name:$("fullName").value.trim(),
+   phone:$("phone").value.trim(),
+   amount,
+   reason:$("reason").value.trim(),
    status:"pending",
    createdAt:serverTimestamp()
   });
 
-  message("আবেদন Firebase-এ জমা হয়েছে।");
+  $("applicationForm").reset();
+  message("আপনার আবেদন সফলভাবে জমা হয়েছে।");
   await loadMyApplication(user);
-
-  const msg="আসসালামু আলাইকুম, আমি Robi Loan অ্যাপে আবেদন করেছি। আমার আবেদনটি যাচাই করে জানাবেন।";
-  const url="https://wa.me/8801961746587?text="+encodeURIComponent(msg);
-  window.location.href=url;
-
- }catch(e){
-  message("আবেদন জমা হয়নি: "+e.message);
- }finally{
-  btn.disabled=false;
-  btn.textContent="আবেদন জমা দিন";
- }
-};
+ }catch(e){message("আবেদন জমা হয়নি: "+e.message,true)}
+ btn.disabled=false;
+});
 
 async function loadMyApplication(user){
  const area=$("myApplication");
  try{
   const snap=await getDoc(doc(db,"applications",user.uid));
   if(!snap.exists()){
-   area.textContent="এখনো কোনো আবেদন নেই।";
+   area.textContent="আপনি এখনো কোনো আবেদন জমা দেননি।";
    return;
   }
   const d=snap.data();
-  area.replaceChildren();
-  const p=document.createElement("p");
-  p.textContent="নাম: "+d.name+" | টাকার পরিমাণ: "+d.amount+" টাকা";
-  const s=document.createElement("p");
-  s.className="status";
-  s.textContent="আবেদনের অবস্থা: "+statusText(d.status);
-  area.append(p,s);
- }catch(e){area.textContent="আবেদন দেখা যাচ্ছে না: "+e.message}
-}
-
-async function loadAdmin(){
- const area=$("adminList");
- area.replaceChildren();
- try{
-  const snaps=await getDocs(collection(db,"applications"));
-  if(snaps.empty){
-   area.textContent="এখনো কোনো আবেদন নেই।";
-   return;
-  }
-  snaps.forEach(snap=>{
-   const d=snap.data();
-   const item=document.createElement("div");
-   item.className="item";
-   const info=document.createElement("p");
-   info.textContent="নাম: "+d.name+
-    " | ফোন: "+d.phone+
-    " | টাকা: "+d.amount+
-    " | কারণ: "+d.purpose+
-    " | অবস্থা: "+statusText(d.status);
-   item.appendChild(info);
-
-   const accept=document.createElement("button");
-   accept.textContent="গ্রহণ";
-   accept.onclick=()=>changeStatus(snap.id,"approved");
-
-   const reject=document.createElement("button");
-   reject.textContent="বাতিল";
-   reject.className="danger";
-   reject.onclick=()=>changeStatus(snap.id,"rejected");
-
-   item.append(accept,reject);
-   area.appendChild(item);
-  });
- }catch(e){area.textContent="Admin তথ্য পাওয়া যায়নি: "+e.message}
+  area.innerHTML=`
+   <div class="application">
+    <p><b>নাম:</b> ${safe(d.name)}</p>
+    <p><b>মোবাইল:</b> ${safe(d.phone)}</p>
+    <p><b>চাওয়া টাকা:</b> ${money(d.amount)}</p>
+    <p><b>কারণ:</b> ${safe(d.reason)}</p>
+    <p><b>অবস্থা:</b> <span class="status ${safe(d.status)}">${statusText(d.status)}</span></p>
+    <p class="muted">জমার সময়: ${dateText(d.createdAt)}</p>
+   </div>`;
+ }catch(e){area.textContent="তথ্য লোড করা যায়নি: "+e.message}
 }
 
 async function changeStatus(uid,status){
+ if(auth.currentUser?.uid!==ADMIN_UID){
+  message("Admin অনুমতি নেই।",true);
+  return;
+ }
+ if(!confirm(status==="approved"?"আবেদন গ্রহণ করবেন?":"আবেদন বাতিল করবেন?"))return;
  try{
   await updateDoc(doc(db,"applications",uid),{
-   status,updatedAt:serverTimestamp()
+   status,
+   updatedAt:serverTimestamp()
   });
+  message("আবেদনের অবস্থা পরিবর্তন হয়েছে।");
   await loadAdmin();
- }catch(e){alert("পরিবর্তন হয়নি: "+e.message)}
+ }catch(e){message("পরিবর্তন করা যায়নি: "+e.message,true)}
 }
+
+async function loadAdmin(){
+ if(auth.currentUser?.uid!==ADMIN_UID)return;
+ const list=$("adminList");
+ list.textContent="আবেদন লোড হচ্ছে...";
+
+ try{
+  const snaps=await getDocs(collection(db,"applications"));
+  let total=0,pending=0,approved=0,rejected=0,requested=0;
+  const items=[];
+
+  snaps.forEach(item=>{
+   const d=item.data();
+   total++;
+   requested+=Number(d.amount||0);
+   if(d.status==="approved")approved++;
+   else if(d.status==="rejected")rejected++;
+   else pending++;
+   items.push({uid:item.id,data:d});
+  });
+
+  $("totalApps").textContent=total.toLocaleString("bn-BD");
+  $("pendingApps").textContent=pending.toLocaleString("bn-BD");
+  $("approvedApps").textContent=approved.toLocaleString("bn-BD");
+  $("rejectedApps").textContent=rejected.toLocaleString("bn-BD");
+  $("totalRequested").textContent=money(requested);
+
+  list.innerHTML="";
+  if(!items.length){
+   list.textContent="এখনো কোনো আবেদন জমা হয়নি।";
+   return;
+  }
+
+  items.sort((a,b)=>(b.data.createdAt?.toMillis?.()||0)-(a.data.createdAt?.toMillis?.()||0));
+
+  items.forEach(({uid,data:d})=>{
+   const card=document.createElement("div");
+   card.className="application";
+   card.innerHTML=`
+    <p><b>নাম:</b> ${safe(d.name)}</p>
+    <p><b>ইমেইল:</b> ${safe(d.email)}</p>
+    <p><b>মোবাইল:</b> ${safe(d.phone)}</p>
+    <p><b>চাওয়া টাকা:</b> ${money(d.amount)}</p>
+    <p><b>কারণ:</b> ${safe(d.reason)}</p>
+    <p><b>অবস্থা:</b> <span class="status ${safe(d.status)}">${statusText(d.status)}</span></p>
+    <p class="muted">জমার সময়: ${dateText(d.createdAt)}</p>
+    <p class="muted">গ্রাহক UID: ${safe(uid)}</p>`;
+
+   if(d.status!=="approved"){
+    const b=document.createElement("button");
+    b.textContent="আবেদন গ্রহণ";
+    b.onclick=()=>changeStatus(uid,"approved");
+    card.appendChild(b);
+   }
+
+   if(d.status!=="rejected"){
+    const b=document.createElement("button");
+    b.textContent="বাতিল করুন";
+    b.className="danger";
+    b.onclick=()=>changeStatus(uid,"rejected");
+    card.appendChild(b);
+   }
+   list.appendChild(card);
+  });
+ }catch(e){list.textContent="আবেদন লোড করা যায়নি: "+e.message}
+}
+
+$("refreshAdmin").onclick=loadAdmin;
 </script>
 </body>
-   </html>
+ </html>
