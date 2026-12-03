@@ -12,6 +12,22 @@ body{margin:0;background:#f3f6fc;color:#17243c;font-family:Arial,sans-serif}
 header{background:linear-gradient(135deg,#102d70,#1769ee);color:white;padding:25px 18px 32px;border-radius:0 0 26px 26px}
 header h1{margin:0;font-size:28px}
 header p{margin:8px 0 0;color:#dce8ff}
+
+/* হোম পেজ ব্যানার */
+.hero-banner{
+ max-width:650px;
+ margin:16px auto 0;
+ padding:0 14px;
+}
+.hero-banner img{
+ display:block;
+ width:100%;
+ aspect-ratio:16/9;
+ object-fit:cover;
+ border-radius:18px;
+ box-shadow:0 6px 20px #122b5020;
+}
+
 main{max-width:650px;margin:20px auto;padding:0 14px 35px}
 .card{background:white;border-radius:18px;padding:19px;margin-bottom:16px;box-shadow:0 5px 22px #122b5010}
 h2{font-size:20px;margin:0 0 14px}
@@ -50,6 +66,14 @@ button:disabled{opacity:.6}
 .search-box input{margin:7px 0 4px;background:white}
 .search-count{font-size:13px;color:#53647e;margin:8px 0}
 footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
+
+@media(max-width:420px){
+ header h1{font-size:25px}
+ .hero-banner{margin-top:12px}
+ .hero-banner img{border-radius:14px}
+ .card{padding:15px}
+ button{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -58,6 +82,15 @@ footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 <h1>🏦 Robi Loan</h1>
 <p>সহজে আবেদন করুন • আবেদনের অবস্থা দেখুন</p>
 </header>
+
+<!-- হোম পেজের ব্যানার ছবি -->
+<div class="hero-banner">
+ <img
+  src="robi-loan-banner.jpg"
+  alt="Robi Loan ব্যানার"
+  loading="eager"
+ >
+</div>
 
 <main>
 <div id="message"></div>
