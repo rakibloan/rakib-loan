@@ -38,6 +38,14 @@ button:disabled{opacity:.6}
 .whatsapp{display:block;text-align:center;text-decoration:none;background:#16a34a;color:white;padding:14px;border-radius:11px;font-weight:bold}
 #message{display:none;padding:12px;border-radius:10px;margin-bottom:12px;font-size:14px}
 .msg{background:#f0f5ff;border-radius:12px;padding:12px;margin:9px 0;font-size:14px}
+.profile-top{display:flex;align-items:center;gap:13px;margin-bottom:17px}
+.avatar{width:58px;height:58px;flex-shrink:0;border-radius:50%;background:linear-gradient(135deg,#155eef,#73a5ff);color:white;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold}
+.profile-name{font-size:18px;font-weight:bold}
+.profile-email{font-size:13px;color:#77849a;overflow-wrap:anywhere}
+.profile-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f5;font-size:14px}
+.profile-row:last-child{border-bottom:0}
+.profile-row span:first-child{color:#77849a}
+.profile-row span:last-child{font-weight:bold;text-align:right;overflow-wrap:anywhere}
 footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 </style>
 </head>
@@ -67,11 +75,38 @@ footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 <h2>স্বাগতম! 👋</h2>
 <p id="userEmail"></p>
 </div>
+
+<!-- গ্রাহকের প্রোফাইল -->
+<div class="card">
+<h2>👤 আমার প্রোফাইল</h2>
+<div class="profile-top">
+<div class="avatar" id="profileAvatar">R</div>
+<div>
+<div class="profile-name" id="profileName">গ্রাহক</div>
+<div class="profile-email" id="profileEmail">-</div>
+</div>
+</div>
+<div class="profile-row">
+<span>মোবাইল নম্বর</span>
+<span id="profilePhone">এখনো দেওয়া হয়নি</span>
+</div>
+<div class="profile-row">
+<span>আবেদন করা টাকা</span>
+<span id="profileAmount">-</span>
+</div>
+<div class="profile-row">
+<span>আবেদনের অবস্থা</span>
+<span id="profileStatus">আবেদন নেই</span>
+</div>
+<p class="muted" style="margin-top:13px">প্রোফাইলের তথ্য আপনার জমা দেওয়া আবেদন থেকে দেখানো হয়।</p>
+</div>
+
 <div class="card">
 <h3>আপনার অ্যাকাউন্ট</h3>
 <p class="muted">আপনি সফলভাবে লগইন করেছেন।</p>
 <button id="logoutBtn" class="secondary">লগআউট</button>
 </div>
+
 <div class="card">
 <h2>📝 লোনের আবেদন</h2>
 <form id="applicationForm">
@@ -87,10 +122,12 @@ footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 </form>
 <div class="notice">আবেদন জমা দিলেই লোন অনুমোদিত হয় না। যাচাই শেষে সিদ্ধান্ত জানানো হবে।</div>
 </div>
+
 <div class="card">
 <h3>📄 আমার আবেদন</h3>
 <div id="myApplication">তথ্য লোড হচ্ছে...</div>
 </div>
+
 <div class="card">
 <h3>🔔 নোটিফিকেশন ও অ্যাডমিনের মেসেজ</h3>
 <button id="refreshMessages" class="secondary">মেসেজ রিফ্রেশ</button>
@@ -180,6 +217,15 @@ function statusText(s){
  return "অপেক্ষমাণ";
 }
 
+function updateProfile(user,data=null){
+ $("profileEmail").textContent=user.email||"-";
+ $("profileAvatar").textContent=(data?.name||user.email||"R").trim().charAt(0).toUpperCase();
+ $("profileName").textContent=data?.name||"নাম দেওয়া হয়নি";
+ $("profilePhone").textContent=data?.phone||"এখনো দেওয়া হয়নি";
+ $("profileAmount").textContent=data?money(data.amount):"-";
+ $("profileStatus").textContent=data?statusText(data.status):"আবেদন নেই";
+}
+
 $("signupBtn").onclick=async()=>{
  try{
   const email=$("email").value.trim(),password=$("password").value;
@@ -188,12 +234,14 @@ $("signupBtn").onclick=async()=>{
   message("অ্যাকাউন্ট তৈরি হয়েছে।");
  }catch(e){message("অ্যাকাউন্ট তৈরি হয়নি: "+e.message,true)}
 };
+
 $("loginBtn").onclick=async()=>{
  try{
   await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
   message("লগইন সফল হয়েছে।");
  }catch(e){message("লগইন করা যায়নি: "+e.message,true)}
 };
+
 $("logoutBtn").onclick=async()=>{
  try{await signOut(auth);message("লগআউট হয়েছে।")}
  catch(e){message(e.message,true)}
@@ -211,6 +259,7 @@ onAuthStateChanged(auth,async user=>{
  }else{
   $("userArea").classList.remove("hidden");
   $("userEmail").textContent=user.email||"";
+  updateProfile(user);
   await loadMyApplication(user);
   await loadCustomerMessages(user);
  }
@@ -241,7 +290,6 @@ $("applicationForm").addEventListener("submit",async e=>{
   $("applicationForm").reset();
   message("আপনার আবেদন জমা হয়েছে।");
   await loadMyApplication(user);
-  await loadAdmin();
  }catch(e){message("আবেদন জমা হয়নি: "+e.message,true)}
  finally{btn.disabled=false}
 });
@@ -250,8 +298,13 @@ async function loadMyApplication(user){
  const area=$("myApplication");
  try{
   const snap=await getDoc(doc(db,"applications",user.uid));
-  if(!snap.exists()){area.textContent="আপনি এখনো কোনো আবেদন জমা দেননি।";return}
+  if(!snap.exists()){
+   area.textContent="আপনি এখনো কোনো আবেদন জমা দেননি।";
+   updateProfile(user);
+   return;
+  }
   const d=snap.data();
+  updateProfile(user,d);
   area.innerHTML=`<div class="application">
    <p><b>নাম:</b> ${safe(d.name)}</p>
    <p><b>মোবাইল:</b> ${safe(d.phone)}</p>
@@ -261,7 +314,9 @@ async function loadMyApplication(user){
    ${d.adminReason?`<p><b>অ্যাডমিনের মন্তব্য:</b> ${safe(d.adminReason)}</p>`:""}
    <p class="muted">জমার সময়: ${dateText(d.createdAt)}</p>
   </div>`;
- }catch(e){area.textContent="তথ্য লোড করা যায়নি: "+e.message}
+ }catch(e){
+  area.textContent="তথ্য লোড করা যায়নি: "+e.message;
+ }
 }
 
 async function loadCustomerMessages(user){
@@ -281,6 +336,7 @@ async function loadCustomerMessages(user){
   </div>`).join("");
  }catch(e){area.textContent="মেসেজ লোড হয়নি: "+e.message}
 }
+
 $("refreshMessages").onclick=()=>{
  if(auth.currentUser)loadCustomerMessages(auth.currentUser);
 };
@@ -332,7 +388,9 @@ async function loadAdmin(){
   let total=0,pending=0,approved=0,rejected=0,requested=0;
   const items=[];
   snaps.forEach(item=>{
-   const d=item.data();total++;requested+=Number(d.amount||0);
+   const d=item.data();
+   total++;
+   requested+=Number(d.amount||0);
    if(d.status==="approved")approved++;
    else if(d.status==="rejected")rejected++;
    else pending++;
@@ -366,12 +424,14 @@ async function loadAdmin(){
    card.appendChild(send);
    if(d.status!=="approved"){
     const b=document.createElement("button");
-    b.textContent="আবেদন গ্রহণ";b.onclick=()=>changeStatus(uid,"approved");
+    b.textContent="আবেদন গ্রহণ";
+    b.onclick=()=>changeStatus(uid,"approved");
     card.appendChild(b);
    }
    if(d.status!=="rejected"){
     const b=document.createElement("button");
-    b.textContent="বাতিল করুন";b.className="danger";
+    b.textContent="বাতিল করুন";
+    b.className="danger";
     b.onclick=()=>changeStatus(uid,"rejected");
     card.appendChild(b);
    }
