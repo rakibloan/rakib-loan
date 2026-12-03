@@ -53,10 +53,12 @@ footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🏦 Robi Loan</h1>
 <p>সহজে আবেদন করুন • আবেদনের অবস্থা দেখুন</p>
 </header>
+
 <main>
 <div id="message"></div>
 
@@ -74,6 +76,7 @@ footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 </section>
 
 <section id="userArea" class="hidden">
+
 <div class="welcome">
 <h2>স্বাগতম! 👋</h2>
 <p id="userEmail"></p>
@@ -88,18 +91,9 @@ footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 <div class="profile-email" id="profileEmail">-</div>
 </div>
 </div>
-<div class="profile-row">
-<span>মোবাইল নম্বর</span>
-<span id="profilePhone">এখনো দেওয়া হয়নি</span>
-</div>
-<div class="profile-row">
-<span>আবেদন করা টাকা</span>
-<span id="profileAmount">-</span>
-</div>
-<div class="profile-row">
-<span>আবেদনের অবস্থা</span>
-<span id="profileStatus">আবেদন নেই</span>
-</div>
+<div class="profile-row"><span>মোবাইল নম্বর</span><span id="profilePhone">এখনো দেওয়া হয়নি</span></div>
+<div class="profile-row"><span>আবেদন করা টাকা</span><span id="profileAmount">-</span></div>
+<div class="profile-row"><span>আবেদনের অবস্থা</span><span id="profileStatus">আবেদন নেই</span></div>
 <p class="muted" style="margin-top:13px">প্রোফাইলের তথ্য আপনার জমা দেওয়া আবেদন থেকে দেখানো হয়।</p>
 </div>
 
@@ -138,6 +132,7 @@ footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 </section>
 
 <section id="adminArea" class="hidden">
+
 <div class="welcome">
 <h2>🛡️ Admin Dashboard</h2>
 <p>Robi Loan আবেদন ব্যবস্থাপনা</p>
@@ -174,19 +169,23 @@ footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 <a class="whatsapp" href="https://wa.me/8801961746587" target="_blank">WhatsApp-এ যোগাযোগ করুন</a>
 <p class="muted">যোগাযোগ নম্বর: 01961746587</p>
 </div>
+
 <div class="notice">নোট: Robi Loan একটি আবেদন ব্যবস্থাপনা প্ল্যাটফর্ম। আবেদন যাচাইয়ের পর সিদ্ধান্ত জানানো হবে। আবেদন করলেই লোন নিশ্চিত নয়।</div>
 </main>
+
 <footer>© Robi Loan</footer>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
- getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
- signOut,onAuthStateChanged
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 import {
  getFirestore,doc,setDoc,getDoc,collection,getDocs,
- updateDoc,addDoc,serverTimestamp,query,where
+ updateDoc,addDoc,deleteDoc,serverTimestamp,query,where
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
@@ -200,13 +199,14 @@ const firebaseConfig={
 };
 
 const ADMIN_UID="sBP7GXEHYSNistNF26Zv77Q4lTN2";
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const $=id=>document.getElementById(id);
 
-// অ্যাডমিনের আবেদনগুলো এখানে রাখা হবে
 let adminApplications=[];
+let blockedUsers=new Map();
 
 function message(text,error=false){
  const box=$("message");
@@ -251,10 +251,13 @@ $("signupBtn").onclick=async()=>{
  try{
   const email=$("email").value.trim();
   const password=$("password").value;
+
   if(!email||password.length<6)
    return message("সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।",true);
+
   await createUserWithEmailAndPassword(auth,email,password);
   message("অ্যাকাউন্ট তৈরি হয়েছে।");
+
  }catch(e){
   message("অ্যাকাউন্ট তৈরি হয়নি: "+e.message,true);
  }
@@ -262,8 +265,11 @@ $("signupBtn").onclick=async()=>{
 
 $("loginBtn").onclick=async()=>{
  try{
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+  await signInWithEmailAndPassword(
+   auth,$("email").value.trim(),$("password").value
+  );
   message("লগইন সফল হয়েছে।");
+
  }catch(e){
   message("লগইন করা যায়নি: "+e.message,true);
  }
@@ -278,12 +284,35 @@ $("logoutBtn").onclick=async()=>{
  }
 };
 
+// লগইনের পর ব্লক স্ট্যাটাস যাচাই
 onAuthStateChanged(auth,async user=>{
  $("authArea").classList.toggle("hidden",!!user);
  $("userArea").classList.add("hidden");
  $("adminArea").classList.add("hidden");
 
  if(!user)return;
+
+ if(user.uid!==ADMIN_UID){
+  try{
+   const blockedSnap=await getDoc(
+    doc(db,"blockedUsers",user.uid)
+   );
+
+   if(blockedSnap.exists()){
+    const reason=blockedSnap.data().reason||"কর্তৃপক্ষের সিদ্ধান্ত";
+    await signOut(auth);
+    $("authArea").classList.remove("hidden");
+    message("আপনার অ্যাকাউন্ট ব্লক করা হয়েছে। কারণ: "+reason,true);
+    return;
+   }
+
+  }catch(e){
+   await signOut(auth);
+   $("authArea").classList.remove("hidden");
+   message("অ্যাকাউন্ট যাচাই করা যায়নি। আবার চেষ্টা করুন।",true);
+   return;
+  }
+ }
 
  if(user.uid===ADMIN_UID){
   $("adminArea").classList.remove("hidden");
@@ -297,8 +326,10 @@ onAuthStateChanged(auth,async user=>{
  }
 });
 
+// আবেদন জমা
 $("applicationForm").addEventListener("submit",async e=>{
  e.preventDefault();
+
  const user=auth.currentUser;
  if(!user)return message("আগে লগইন করুন।",true);
 
@@ -306,6 +337,14 @@ $("applicationForm").addEventListener("submit",async e=>{
  btn.disabled=true;
 
  try{
+  const blockedSnap=await getDoc(doc(db,"blockedUsers",user.uid));
+
+  if(blockedSnap.exists()){
+   await signOut(auth);
+   message("আপনার অ্যাকাউন্ট ব্লক করা হয়েছে।",true);
+   return;
+  }
+
   const ref=doc(db,"applications",user.uid);
   const old=await getDoc(ref);
 
@@ -315,6 +354,7 @@ $("applicationForm").addEventListener("submit",async e=>{
   }
 
   const amount=Number($("amount").value);
+
   if(!Number.isFinite(amount)||amount<=0)
    throw new Error("সঠিক টাকার পরিমাণ লিখুন।");
 
@@ -375,7 +415,11 @@ async function loadCustomerMessages(user){
  area.textContent="মেসেজ লোড হচ্ছে...";
 
  try{
-  const q=query(collection(db,"messages"),where("toUid","==",user.uid));
+  const q=query(
+   collection(db,"messages"),
+   where("toUid","==",user.uid)
+  );
+
   const snap=await getDocs(q);
   const items=[];
 
@@ -405,6 +449,7 @@ $("refreshMessages").onclick=()=>{
  if(auth.currentUser)loadCustomerMessages(auth.currentUser);
 };
 
+// আবেদন গ্রহণ বা বাতিল
 async function changeStatus(uid,status){
  if(auth.currentUser?.uid!==ADMIN_UID)
   return message("Admin অনুমতি নেই।",true);
@@ -442,6 +487,43 @@ async function changeStatus(uid,status){
  }
 }
 
+// গ্রাহক ব্লক অথবা ব্লক তুলে দেওয়া
+async function changeBlock(uid,blocked){
+ if(auth.currentUser?.uid!==ADMIN_UID)
+  return message("Admin অনুমতি নেই।",true);
+
+ if(uid===ADMIN_UID)
+  return message("Admin অ্যাকাউন্ট ব্লক করা যাবে না।",true);
+
+ try{
+  if(blocked){
+   const reason=prompt("ব্লক করার কারণ লিখুন:");
+
+   if(reason===null)return;
+
+   if(!confirm("এই গ্রাহককে ব্লক করবেন?"))return;
+
+   await setDoc(doc(db,"blockedUsers",uid),{
+    reason:reason.trim()||"অ্যাডমিনের সিদ্ধান্ত",
+    blockedAt:serverTimestamp()
+   });
+
+   message("গ্রাহক ব্লক করা হয়েছে।");
+
+  }else{
+   if(!confirm("এই গ্রাহকের ব্লক তুলে দেবেন?"))return;
+
+   await deleteDoc(doc(db,"blockedUsers",uid));
+   message("গ্রাহকের ব্লক তুলে দেওয়া হয়েছে।");
+  }
+
+  await loadAdmin();
+
+ }catch(e){
+  message("ব্লক পরিবর্তন করা যায়নি: "+e.message,true);
+ }
+}
+
 async function sendCustomerMessage(uid){
  if(auth.currentUser?.uid!==ADMIN_UID)
   return message("Admin অনুমতি নেই।",true);
@@ -475,10 +557,7 @@ function renderAdminList(){
 
  const filtered=adminApplications.filter(({uid,data:d})=>{
   const searchable=[
-   d.name,
-   d.phone,
-   d.email,
-   uid
+   d.name,d.phone,d.email,uid
   ].join(" ").toLowerCase();
 
   return searchable.includes(search);
@@ -501,6 +580,8 @@ function renderAdminList(){
   const card=document.createElement("div");
   card.className="application";
 
+  const isBlocked=blockedUsers.has(uid);
+
   card.innerHTML=`
    <p><b>নাম:</b> ${safe(d.name)}</p>
    <p><b>ইমেইল:</b> ${safe(d.email)}</p>
@@ -510,6 +591,8 @@ function renderAdminList(){
    <p><b>অবস্থা:</b> <span class="status ${safe(d.status)}">${statusText(d.status)}</span></p>
    <p class="muted">জমার সময়: ${dateText(d.createdAt)}</p>
    <p class="muted">গ্রাহক UID: ${safe(uid)}</p>
+   ${isBlocked?`<p style="color:#c52b2b"><b>⛔ অ্যাকাউন্ট ব্লক করা আছে</b></p>
+   <p><b>ব্লকের কারণ:</b> ${safe(blockedUsers.get(uid)?.reason||"উল্লেখ নেই")}</p>`:""}
    <label>গ্রাহককে মেসেজ পাঠান</label>
    <textarea id="reply_${safe(uid)}" maxlength="1000" placeholder="আপনার বার্তা লিখুন"></textarea>`;
 
@@ -517,6 +600,12 @@ function renderAdminList(){
   send.textContent="মেসেজ পাঠান";
   send.onclick=()=>sendCustomerMessage(uid);
   card.appendChild(send);
+
+  const blockBtn=document.createElement("button");
+  blockBtn.textContent=isBlocked?"ব্লক তুলে দিন":"অ্যাকাউন্ট ব্লক করুন";
+  blockBtn.className=isBlocked?"secondary":"danger";
+  blockBtn.onclick=()=>changeBlock(uid,isBlocked);
+  card.appendChild(blockBtn);
 
   if(d.status!=="approved"){
    const b=document.createElement("button");
@@ -537,7 +626,7 @@ function renderAdminList(){
  });
 }
 
-// সব আবেদন Firebase থেকে লোড করা
+// সব আবেদন ও ব্লক তালিকা লোড
 async function loadAdmin(){
  if(auth.currentUser?.uid!==ADMIN_UID)return;
 
@@ -546,12 +635,20 @@ async function loadAdmin(){
 
  try{
   const snaps=await getDocs(collection(db,"applications"));
+  const blockedSnap=await getDocs(collection(db,"blockedUsers"));
+
+  blockedUsers.clear();
+
+  blockedSnap.forEach(item=>{
+   blockedUsers.set(item.id,item.data());
+  });
 
   let total=0,pending=0,approved=0,rejected=0,requested=0;
   const items=[];
 
   snaps.forEach(item=>{
    const d=item.data();
+
    total++;
    requested+=Number(d.amount||0);
 
@@ -576,20 +673,18 @@ async function loadAdmin(){
   renderAdminList();
 
  }catch(e){
-  list.textContent="আবেদন লোড করা যায়নি: "+e.message;
+  list.textContent="তথ্য লোড করা যায়নি: "+e.message;
  }
 }
 
-// টাইপ করলেই সার্চ হবে
+// সার্চ
 $("adminSearch").addEventListener("input",renderAdminList);
 
-// সার্চ মুছে সব আবেদন দেখাবে
 $("clearSearch").onclick=()=>{
  $("adminSearch").value="";
  renderAdminList();
 };
 
-// Firebase থেকে নতুন আবেদন আনবে
 $("refreshAdmin").onclick=loadAdmin;
 
 </script>
