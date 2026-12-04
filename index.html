@@ -6,18 +6,14 @@
 <meta name="theme-color" content="#1249ad">
 <title>Robi Loan</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f6fc;color:#17243c;font-family:Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#17243c;font-family:Arial,sans-serif}
 header{background:linear-gradient(135deg,#102d70,#1769ee);color:white;padding:25px 18px 32px;border-radius:0 0 26px 26px}
 header h1{margin:0;font-size:28px}header p{margin:8px 0 0;color:#dce8ff}
-.hero-banner{max-width:650px;margin:16px auto 0;padding:0 14px}
-.hero-banner img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
-main{max-width:650px;margin:20px auto;padding:0 14px 35px}
-.card{background:white;border-radius:18px;padding:19px;margin-bottom:16px;box-shadow:0 5px 22px #122b5010}
+.hero-banner{max-width:650px;margin:16px auto 0;padding:0 14px}.hero-banner img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
+main{max-width:650px;margin:20px auto;padding:0 14px 35px}.card{background:white;border-radius:18px;padding:19px;margin-bottom:16px;box-shadow:0 5px 22px #122b5010}
 h2{font-size:20px;margin:0 0 14px}h3{font-size:17px;margin:0 0 13px}
 input,textarea,select{width:100%;padding:14px;border:1px solid #dce4f0;border-radius:11px;margin:7px 0 14px;font-size:15px;background:#fbfcff}
-textarea{min-height:85px}
-button{border:0;border-radius:11px;padding:13px;background:#155eef;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}
+textarea{min-height:85px}button{border:0;border-radius:11px;padding:13px;background:#155eef;color:white;font-size:15px;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}
 button:disabled{opacity:.6}.secondary{background:#eaf1ff;color:#155eef}.danger{background:#e5484d}
 .actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.hidden{display:none!important}
 .muted{font-size:13px;color:#77849a}.welcome{background:linear-gradient(135deg,#155eef,#4285ff);color:white;border-radius:17px;padding:19px;margin-bottom:16px}
@@ -28,288 +24,107 @@ button:disabled{opacity:.6}.secondary{background:#eaf1ff;color:#155eef}.danger{b
 .status.approved{background:#dcfce7;color:#16803d}.status.rejected{background:#fee2e2;color:#c52b2b}
 .notice{background:#fff8e7;color:#795a13;padding:13px;border-radius:11px;font-size:13px;line-height:1.6}
 .whatsapp{display:block;text-align:center;text-decoration:none;background:#16a34a;color:white;padding:14px;border-radius:11px;font-weight:bold}
-#message{display:none;padding:12px;border-radius:10px;margin-bottom:12px;font-size:14px}
-.msg{background:#f0f5ff;border-radius:12px;padding:12px;margin:9px 0;font-size:14px;overflow-wrap:anywhere}
-.global-msg{background:#eaf2ff;border:1px solid #c9dcff}
-.profile-top{display:flex;align-items:center;gap:13px;margin-bottom:17px}
+#message{display:none;padding:12px;border-radius:10px;margin-bottom:12px;font-size:14px}.msg{background:#f0f5ff;border-radius:12px;padding:12px;margin:9px 0;font-size:14px;overflow-wrap:anywhere}
+.global-msg{background:#eaf2ff;border:1px solid #c9dcff}.profile-top{display:flex;align-items:center;gap:13px;margin-bottom:17px}
 .avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#155eef,#73a5ff);color:white;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold}
 .profile-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #edf0f5;font-size:14px}
 .profile-row span:first-child{color:#77849a}.profile-row span:last-child{font-weight:bold;text-align:right;overflow-wrap:anywhere}
-.feature-menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.feature-menu button{min-height:66px;margin:0;background:#edf3ff;color:#155eef}
-.feature-back{width:100%;margin-bottom:12px}
-footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
+.feature-menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.feature-menu button{min-height:66px;margin:0;background:#edf3ff;color:#155eef}
+.feature-back{width:100%;margin-bottom:12px}footer{text-align:center;color:#8995a8;font-size:12px;padding:15px}
 @media(max-width:420px){header h1{font-size:25px}.card{padding:15px}button{font-size:14px}}
 </style>
 </head>
 <body>
-<header><h1>🏦 Robi Loan</h1><p>আবেদন করুন • কিস্তি জমা দিন • উত্তোলনের আগে যোগাযোগ করুন</p></header>
+<header><h1>🏦 Robi Loan</h1><p>আবেদন করুন • কিস্তি জমা দিন • উত্তোলনের আবেদন করুন</p></header>
 <div class="hero-banner"><img src="file_000000005a28821190281da716c9f32a.png" alt="Robi Loan ব্যানার"></div>
 <main>
 <div id="message"></div>
 <section class="card" id="authArea">
-<h2>আপনাকে স্বাগতম 👋</h2>
-<label>ইমেইল ঠিকানা</label><input id="email" type="email" placeholder="আপনার ইমেইল">
+<h2>আপনাকে স্বাগতম 👋</h2><label>ইমেইল ঠিকানা</label><input id="email" type="email" placeholder="আপনার ইমেইল">
 <label>পাসওয়ার্ড</label><input id="password" type="password" placeholder="পাসওয়ার্ড">
 <div class="actions"><button id="signupBtn">অ্যাকাউন্ট খুলুন</button><button id="loginBtn" class="secondary">লগইন</button></div>
-<button id="resetBtn" class="secondary">পাসওয়ার্ড ভুলে গেছেন?</button>
-<p class="muted">পাসওয়ার্ড রিসেট করতে ইমেইল লিখে উপরের বাটনে চাপ দিন।</p>
+<button id="resetBtn" class="secondary">পাসওয়ার্ড ভুলে গেছেন?</button><p class="muted">পাসওয়ার্ড রিসেট করতে ইমেইল লিখে উপরের বাটনে চাপ দিন।</p>
 </section>
-
 <section id="userArea" class="hidden">
 <div class="welcome"><h2>স্বাগতম! 👋</h2><p id="userEmail"></p></div>
-<div class="card">
-<h2>👤 আমার প্রোফাইল</h2>
-<div class="profile-top"><div class="avatar" id="profileAvatar">R</div><div><b id="profileName">গ্রাহক</b><p class="muted" id="profileEmail"></p></div></div>
-<div class="profile-row"><span>মোবাইল নম্বর</span><span id="profilePhone">-</span></div>
-<div class="profile-row"><span>আবেদন করা টাকা</span><span id="profileAmount">-</span></div>
-<div class="profile-row"><span>অনুমোদিত ঋণের পরিমাণ</span><span id="approvedLoanAmount">অনুমোদনের অপেক্ষায়</span></div>
-<div class="profile-row"><span>আবেদনের অবস্থা</span><span id="profileStatus">আবেদন নেই</span></div>
-</div>
+<div class="card"><h2>👤 আমার প্রোফাইল</h2><div class="profile-top"><div class="avatar" id="profileAvatar">R</div><div><b id="profileName">গ্রাহক</b><p class="muted" id="profileEmail"></p></div></div>
+<div class="profile-row"><span>মোবাইল নম্বর</span><span id="profilePhone">-</span></div><div class="profile-row"><span>আবেদন করা টাকা</span><span id="profileAmount">-</span></div>
+<div class="profile-row"><span>অনুমোদিত ঋণের পরিমাণ</span><span id="approvedLoanAmount">অনুমোদনের অপেক্ষায়</span></div><div class="profile-row"><span>আবেদনের অবস্থা</span><span id="profileStatus">আবেদন নেই</span></div></div>
 <div class="card"><h3>👋 আপনার অ্যাকাউন্ট</h3><button id="logoutBtn" class="secondary">লগআউট</button></div>
-<div class="card">
-<h3>🔐 পাসওয়ার্ড পরিবর্তন</h3>
-<label>পুরোনো পাসওয়ার্ড</label><input id="oldPass" type="password">
-<label>নতুন পাসওয়ার্ড</label><input id="newPass" type="password">
-<label>নতুন পাসওয়ার্ড আবার লিখুন</label><input id="confirmPass" type="password">
-<button id="changePassBtn">পাসওয়ার্ড পরিবর্তন করুন</button>
-</div>
-<div class="card">
-<h2>📝 লোনের আবেদন</h2>
-<form id="applicationForm">
-<label>আপনার নাম</label><input id="fullName" required maxlength="80">
-<label>মোবাইল নম্বর</label><input id="phone" required type="tel" maxlength="20">
-<label>কত টাকা প্রয়োজন?</label><input id="amount" required type="number" min="1" max="10000000">
-<label>আবেদনের কারণ</label><textarea id="reason" required maxlength="500"></textarea>
-<button id="submitApplication" type="submit">আবেদন জমা দিন</button>
-</form>
-<div class="notice">আবেদন জমা দিলেই ঋণ অনুমোদিত হয় না। যাচাই শেষে সিদ্ধান্ত জানানো হবে।</div>
-</div>
+<div class="card"><h3>🔐 পাসওয়ার্ড পরিবর্তন</h3><label>পুরোনো পাসওয়ার্ড</label><input id="oldPass" type="password"><label>নতুন পাসওয়ার্ড</label><input id="newPass" type="password"><label>নতুন পাসওয়ার্ড আবার লিখুন</label><input id="confirmPass" type="password"><button id="changePassBtn">পাসওয়ার্ড পরিবর্তন করুন</button></div>
+<div class="card"><h2>📝 লোনের আবেদন</h2><form id="applicationForm"><label>আপনার নাম</label><input id="fullName" required maxlength="80"><label>মোবাইল নম্বর</label><input id="phone" required type="tel" maxlength="20"><label>কত টাকা প্রয়োজন?</label><input id="amount" required type="number" min="1" max="10000000"><label>আবেদনের কারণ</label><textarea id="reason" required maxlength="500"></textarea><button id="submitApplication" type="submit">আবেদন জমা দিন</button></form><div class="notice">আবেদন জমা দিলেই ঋণ অনুমোদিত হয় না। যাচাই শেষে সিদ্ধান্ত জানানো হবে।</div></div>
 <div class="card"><h3>📄 আমার আবেদন</h3><div id="myApplication">লোড হচ্ছে...</div></div>
-<div class="card">
-<h3>💰 কিস্তি জমা দিন</h3><p class="muted">Rocket নম্বরে টাকা পাঠানোর পর তথ্য দিন।</p>
-<div class="notice"><b>Rocket নম্বর: 01880890459</b><br>টাকা পাঠানোর আগে নম্বর ও প্রাপকের পরিচয় যাচাই করুন।</div>
-<form id="installmentForm">
-<label>কিস্তির টাকার পরিমাণ</label><input id="installmentAmount" type="number" min="1" required>
-<label>Rocket Transaction ID</label><input id="installmentTx" required maxlength="100">
-<button type="submit" id="installmentBtn">কিস্তির তথ্য জমা দিন</button>
-</form><p class="muted">অ্যাডমিন যাচাই না করা পর্যন্ত কিস্তির অবস্থা অপেক্ষমাণ থাকবে।</p>
-</div>
+<div class="card"><h3>💰 কিস্তি জমা দিন</h3><p class="muted">Rocket নম্বরে টাকা পাঠানোর পর তথ্য দিন।</p><div class="notice"><b>Rocket নম্বর: 01880890459</b><br>টাকা পাঠানোর আগে নম্বর ও প্রাপকের পরিচয় যাচাই করুন।</div>
+<form id="installmentForm"><label>কিস্তির টাকার পরিমাণ</label><input id="installmentAmount" type="number" min="1" required><label>Rocket Transaction ID</label><input id="installmentTx" required maxlength="100"><button type="submit" id="installmentBtn">কিস্তির তথ্য জমা দিন</button></form><p class="muted">অ্যাডমিন যাচাই না করা পর্যন্ত কিস্তির অবস্থা অপেক্ষমাণ থাকবে।</p></div>
 <div class="card"><h3>📚 আমার কিস্তির ইতিহাস</h3><div id="myInstallments">লোড হচ্ছে...</div></div>
-<div class="card">
-<h3>💸 টাকা উত্তোলন</h3>
-<div class="info">অনুমোদিত ঋণের পরিমাণ<b id="withdrawApprovedAmount">৳০</b></div>
-<div class="notice" style="margin-top:12px"><b>টাকা উত্তোলনের আগে অ্যাডমিনের সঙ্গে যোগাযোগ করুন।</b><br>আপনার অনুমোদিত ঋণের টাকা উত্তোলনের বিষয়ে WhatsApp-এ কথা বলুন।</div>
-<a class="whatsapp" href="https://wa.me/8801961746587?text=আমি%20আমার%20অনুমোদিত%20ঋণের%20টাকা%20উত্তোলন%20করতে%20চাই।" target="_blank" rel="noopener" style="margin-top:12px">WhatsApp-এ যোগাযোগ করুন</a>
-<p class="muted">যোগাযোগ নম্বর: 01961746587</p>
-<p class="muted">অনুমোদিত ঋণ মানেই টাকা পাঠানো হয়েছে নয়। টাকা পাঠানোর বিষয়টি আলাদাভাবে নিশ্চিত করতে হবে।</p>
-</div>
+<div class="card"><h3>💸 টাকা উত্তোলন</h3><div class="info">অনুমোদিত ঋণের পরিমাণ<b id="withdrawApprovedAmount">৳০</b></div>
+<div class="info" style="margin-top:10px">উত্তোলনের জন্য অবশিষ্ট টাকা<b id="withdrawAvailableAmount">৳০</b></div>
+<form id="withdrawalForm" style="margin-top:15px"><label>কত টাকা উত্তোলন করতে চান?</label><input id="customerWithdrawAmount" type="number" min="1" required><label>আপনার Rocket নম্বর</label><input id="customerWithdrawRocket" type="tel" maxlength="20" required placeholder="আপনার Rocket নম্বর"><button type="submit" id="customerWithdrawBtn">উত্তোলনের আবেদন করুন</button></form>
+<div class="notice">আবেদন জমা দেওয়ার পর Admin যাচাই করবেন। অনুমোদন পেলেই টাকা পাঠানো হয়েছে এমন নয়। Rocket-এ টাকা পাঠানোর পর Paid দেখাবে।</div></div>
 <div class="card"><h3>📚 আমার উত্তোলনের ইতিহাস</h3><div id="myWithdrawals">লোড হচ্ছে...</div></div>
 <div class="card"><h3>📢 সবার জন্য ঘোষণা</h3><div id="globalNotices">লোড হচ্ছে...</div></div>
 <div class="card"><h3>🔔 অ্যাডমিনের মেসেজ</h3><button id="refreshMessages" class="secondary">রিফ্রেশ</button><div id="customerMessages"></div></div>
 </section>
-
 <section id="adminArea" class="hidden">
 <div class="welcome"><h2>🛡️ Admin Dashboard</h2><p>আবেদন ও লেনদেন ব্যবস্থাপনা</p></div>
-<div class="card">
-<h3>📢 সবাইকে ঘোষণা পাঠান</h3><textarea id="broadcastText" maxlength="1000" placeholder="ঘোষণা লিখুন"></textarea>
-<button id="broadcastBtn">সবাইকে পাঠান</button><div id="broadcastStatus" class="muted"></div><div id="adminBroadcastList"></div>
-</div>
-<div class="card">
-<h3>📊 আবেদনের হিসাব</h3>
-<div class="actions">
-<div class="info">মোট আবেদন<b id="totalApps">০</b></div><div class="info">অপেক্ষমাণ<b id="pendingApps">০</b></div>
-<div class="info">গৃহীত<b id="approvedApps">০</b></div><div class="info">বাতিল<b id="rejectedApps">০</b></div>
-<div class="info" style="grid-column:1/-1">মোট চাওয়া টাকা<b id="totalRequested">৳০</b></div>
-</div></div>
+<div class="card"><h3>📢 সবাইকে ঘোষণা পাঠান</h3><textarea id="broadcastText" maxlength="1000" placeholder="ঘোষণা লিখুন"></textarea><button id="broadcastBtn">সবাইকে পাঠান</button><div id="broadcastStatus" class="muted"></div><div id="adminBroadcastList"></div></div>
+<div class="card"><h3>📊 আবেদনের হিসাব</h3><div class="actions"><div class="info">মোট আবেদন<b id="totalApps">০</b></div><div class="info">অপেক্ষমাণ<b id="pendingApps">০</b></div><div class="info">গৃহীত<b id="approvedApps">০</b></div><div class="info">বাতিল<b id="rejectedApps">০</b></div><div class="info" style="grid-column:1/-1">মোট চাওয়া টাকা<b id="totalRequested">৳০</b></div></div></div>
 <div class="card"><h3>🔎 গ্রাহক খুঁজুন ও ব্লক/আনব্লক</h3><input id="adminSearch" type="search" placeholder="নাম, মোবাইল, ইমেইল বা UID"><button id="refreshAdmin" class="secondary">রিফ্রেশ</button><div id="adminList"></div></div>
 <div class="card"><h3>💰 কিস্তির আবেদন যাচাই</h3><button id="refreshInstallments" class="secondary">রিফ্রেশ</button><div id="adminInstallments">লোড হচ্ছে...</div></div>
-<div class="card">
-<h3>💸 গ্রাহকের উত্তোলনের আবেদন তৈরি করুন</h3>
-<label>গ্রাহক নির্বাচন করুন</label><select id="adminWithdrawUser"><option value="">গ্রাহক নির্বাচন করুন</option></select>
-<label>কত টাকা উত্তোলন করবেন?</label><input id="adminWithdrawAmount" type="number" min="1">
-<label>গ্রাহকের Rocket নম্বর</label><input id="adminWithdrawRocket" type="tel" maxlength="20">
-<button id="createAdminWithdrawal">উত্তোলনের আবেদন তৈরি করুন</button>
-<hr><h3>📋 উত্তোলনের আবেদন ব্যবস্থাপনা</h3>
-<button id="refreshWithdrawals" class="secondary">রিফ্রেশ</button><div id="adminWithdrawals">লোড হচ্ছে...</div>
-</div>
+<div class="card"><h3>💸 কাস্টমারের উত্তোলনের আবেদন</h3><p class="muted">কাস্টমার নিজের অ্যাকাউন্ট থেকে আবেদন করবে। এখানে তুমি আবেদন যাচাই করবে।</p><button id="refreshWithdrawals" class="secondary">রিফ্রেশ</button><div id="adminWithdrawals">লোড হচ্ছে...</div></div>
 <div class="card"><h3>✉️ নির্দিষ্ট কাস্টমারকে মেসেজ</h3><label>কাস্টমার নির্বাচন করুন</label><select id="privateMessageUser"><option value="">কাস্টমার নির্বাচন করুন</option></select><textarea id="privateMessageText" maxlength="1000" placeholder="মেসেজ লিখুন"></textarea><button id="privateMessageBtn">মেসেজ পাঠান</button></div>
 </section>
-
 <div class="card"><h3>📞 যোগাযোগ</h3><a class="whatsapp" href="https://wa.me/8801961746587" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ করুন</a><p class="muted">যোগাযোগ নম্বর: 01961746587</p></div>
 <div class="notice">নোট: এটি একটি স্বাধীন আবেদন ও হিসাব ব্যবস্থাপনা প্ল্যাটফর্ম; কোনো ব্যাংক বা Robi-এর অফিসিয়াল অ্যাপ নয়। আবেদন অনুমোদন বা টাকা পাঠানোর নিশ্চয়তা নেই। টাকা পাঠানোর আগে সব তথ্য যাচাই করুন।</div>
-</main>
-<footer>© Robi Loan</footer>
-
+</main><footer>© Robi Loan</footer>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail,EmailAuthProvider,reauthenticateWithCredential,updatePassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,setDoc,getDoc,collection,getDocs,updateDoc,addDoc,deleteDoc,serverTimestamp,query,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig={
-apiKey:"AIzaSyDX2Vdvm396GixMlqcPth7-31qlWOeWGIo",
-authDomain:"rakib-loan.firebaseapp.com",
-projectId:"rakib-loan",
-storageBucket:"rakib-loan.firebasestorage.app",
-messagingSenderId:"813360973102",
-appId:"1:813360973102:web:e35634d6cb0e44d48766bf",
-measurementId:"G-LW22SLDG9N"
-};
-const ADMIN_UID="sBP7GXEHYSNistNF26Zv77Q4lTN2";
-const ROCKET_NUMBER="01880890459";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-const $=id=>document.getElementById(id);
+const firebaseConfig={apiKey:"AIzaSyDX2Vdvm396GixMlqcPth7-31qlWOeWGIo",authDomain:"rakib-loan.firebaseapp.com",projectId:"rakib-loan",storageBucket:"rakib-loan.firebasestorage.app",messagingSenderId:"813360973102",appId:"1:813360973102:web:e35634d6cb0e44d48766bf",measurementId:"G-LW22SLDG9N"};
+const ADMIN_UID="sBP7GXEHYSNistNF26Zv77Q4lTN2",ROCKET_NUMBER="01880890459";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
 let adminApplications=[],blockedUsers=new Map(),currentApplication=null,myInstallmentData=[],myWithdrawalData=[];
-
 function message(t,error=false){const b=$("message");b.textContent=t;b.style.display="block";b.style.background=error?"#fee2e2":"#dcfce7";b.style.color=error?"#b42318":"#166534";window.scrollTo({top:0,behavior:"smooth"});}
-function money(v){return "৳"+Number(v||0).toLocaleString("en-US");}
-function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));}
+function money(v){return "৳"+Number(v||0).toLocaleString("en-US")}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function dateText(v){try{return v.toDate().toLocaleString("bn-BD")}catch{return "সময় পাওয়া যায়নি"}}
-function statusText(s){return s==="approved"?"গৃহীত":s==="rejected"?"বাতিল":s==="paid"?"টাকা পাঠানো হয়েছে":"অপেক্ষমাণ";}
-function statusClass(s){return s==="approved"||s==="paid"?"approved":s==="rejected"?"rejected":"";}
-
-function setupFeatureMenu(rootId,labels){
-const root=$(rootId);if(root.dataset.menuReady==="yes")return;
-const cards=[...root.querySelectorAll(":scope > .card")];
-const menu=document.createElement("div");menu.className="card";menu.innerHTML="<h3>আপনার ফিচার নির্বাচন করুন</h3>";
-const grid=document.createElement("div");grid.className="feature-menu";
-const back=document.createElement("button");back.textContent="← মেনুতে ফিরে যান";back.className="secondary feature-back hidden";
-root.insertBefore(menu,root.children[1]);root.insertBefore(back,menu.nextSibling);menu.appendChild(grid);
-cards.forEach(card=>card.classList.add("hidden"));
-labels.forEach((label,index)=>{const btn=document.createElement("button");btn.textContent=label;btn.onclick=()=>{cards.forEach((card,i)=>card.classList.toggle("hidden",i!==index));menu.classList.add("hidden");back.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});};grid.appendChild(btn);});
-back.onclick=()=>{cards.forEach(card=>card.classList.add("hidden"));back.classList.add("hidden");menu.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});};
-root.dataset.menuReady="yes";
-}
-function showRows(area,items){
-if(!items.length){$(area).textContent="এখনো কোনো তথ্য নেই।";return;}
-$(area).innerHTML=items.map(d=>`<div class="application"><p><b>টাকার পরিমাণ:</b> ${money(d.amount)}</p>${d.txId?`<p><b>Transaction ID:</b> ${safe(d.txId)}</p>`:""}${d.rocket?`<p><b>গ্রাহকের Rocket:</b> ${safe(d.rocket)}</p>`:""}<p><b>অবস্থা:</b> <span class="status ${statusClass(d.status)}">${statusText(d.status)}</span></p>${d.adminNote?`<p><b>অ্যাডমিনের মন্তব্য:</b> ${safe(d.adminNote)}</p>`:""}<p class="muted">${dateText(d.createdAt)}</p></div>`).join("");
-}
-
-/* সাইনআপ, লগইন, পাসওয়ার্ড */
-$("signupBtn").onclick=async()=>{try{const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6)return message("সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।",true);await createUserWithEmailAndPassword(auth,email,password);message("অ্যাকাউন্ট তৈরি হয়েছে।");}catch(e){message("অ্যাকাউন্ট তৈরি হয়নি: "+e.message,true);}};
-$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);message("লগইন সফল হয়েছে।");}catch(e){message("লগইন করা যায়নি: "+e.message,true);}};
-$("resetBtn").onclick=async()=>{try{const email=$("email").value.trim();if(!email)return message("আগে ইমেইল লিখুন।",true);await sendPasswordResetEmail(auth,email);message("পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।");}catch(e){message("রিসেট লিংক পাঠানো যায়নি: "+e.message,true);}};
-$("changePassBtn").onclick=async()=>{const user=auth.currentUser,old=$("oldPass").value,nw=$("newPass").value,confirmPass=$("confirmPass").value;if(!user)return message("আগে লগইন করুন।",true);if(!old||nw.length<6||nw!==confirmPass)return message("পুরোনো পাসওয়ার্ড দিন এবং নতুন পাসওয়ার্ড মিলিয়ে লিখুন।",true);try{await reauthenticateWithCredential(user,EmailAuthProvider.credential(user.email,old));await updatePassword(user,nw);$("oldPass").value=$("newPass").value=$("confirmPass").value="";message("পাসওয়ার্ড পরিবর্তন হয়েছে।");}catch(e){message("পাসওয়ার্ড পরিবর্তন হয়নি: "+e.message,true);}};
+function statusText(s){return s==="approved"?"গৃহীত":s==="rejected"?"বাতিল":s==="paid"?"টাকা পাঠানো হয়েছে":"অপেক্ষমাণ"}
+function statusClass(s){return s==="approved"||s==="paid"?"approved":s==="rejected"?"rejected":""}
+function setupFeatureMenu(rootId,labels){const root=$(rootId);if(root.dataset.menuReady==="yes")return;const cards=[...root.querySelectorAll(":scope > .card")],menu=document.createElement("div");menu.className="card";menu.innerHTML="<h3>আপনার ফিচার নির্বাচন করুন</h3>";const grid=document.createElement("div");grid.className="feature-menu";const back=document.createElement("button");back.textContent="← মেনুতে ফিরে যান";back.className="secondary feature-back hidden";root.insertBefore(menu,root.children[1]);root.insertBefore(back,menu.nextSibling);menu.appendChild(grid);cards.forEach(c=>c.classList.add("hidden"));labels.forEach((label,i)=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>{cards.forEach((c,j)=>c.classList.toggle("hidden",j!==i));menu.classList.add("hidden");back.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})};grid.appendChild(b)});back.onclick=()=>{cards.forEach(c=>c.classList.add("hidden"));back.classList.add("hidden");menu.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})};root.dataset.menuReady="yes"}
+function showRows(area,items){if(!items.length){$(area).textContent="এখনো কোনো তথ্য নেই।";return}$(area).innerHTML=items.map(d=>`<div class="application"><p><b>টাকার পরিমাণ:</b> ${money(d.amount)}</p>${d.txId?`<p><b>Transaction ID:</b> ${safe(d.txId)}</p>`:""}${d.rocket?`<p><b>গ্রাহকের Rocket:</b> ${safe(d.rocket)}</p>`:""}<p><b>অবস্থা:</b> <span class="status ${statusClass(d.status)}">${statusText(d.status)}</span></p>${d.adminNote?`<p><b>অ্যাডমিনের মন্তব্য:</b> ${safe(d.adminNote)}</p>`:""}<p class="muted">${dateText(d.createdAt)}</p></div>`).join("")}
+$("signupBtn").onclick=async()=>{try{const email=$("email").value.trim(),password=$("password").value;if(!email||password.length<6)return message("সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।",true);await createUserWithEmailAndPassword(auth,email,password);message("অ্যাকাউন্ট তৈরি হয়েছে।")}catch(e){message("অ্যাকাউন্ট তৈরি হয়নি: "+e.message,true)}};
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);message("লগইন সফল হয়েছে।")}catch(e){message("লগইন করা যায়নি: "+e.message,true)}};
+$("resetBtn").onclick=async()=>{try{const email=$("email").value.trim();if(!email)return message("আগে ইমেইল লিখুন।",true);await sendPasswordResetEmail(auth,email);message("পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।")}catch(e){message("রিসেট লিংক পাঠানো যায়নি: "+e.message,true)}};
+$("changePassBtn").onclick=async()=>{const u=auth.currentUser,o=$("oldPass").value,n=$("newPass").value,c=$("confirmPass").value;if(!u)return message("আগে লগইন করুন।",true);if(!o||n.length<6||n!==c)return message("পুরোনো পাসওয়ার্ড দিন এবং নতুন পাসওয়ার্ড মিলিয়ে লিখুন।",true);try{await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,o));await updatePassword(u,n);$("oldPass").value=$("newPass").value=$("confirmPass").value="";message("পাসওয়ার্ড পরিবর্তন হয়েছে।")}catch(e){message("পাসওয়ার্ড পরিবর্তন হয়নি: "+e.message,true)}};
 $("logoutBtn").onclick=()=>signOut(auth);
-
-/* লগইন অবস্থা */
-onAuthStateChanged(auth,async user=>{
-$("authArea").classList.toggle("hidden",!!user);$("userArea").classList.add("hidden");$("adminArea").classList.add("hidden");
-if(!user){$("userArea").dataset.menuReady="";$("adminArea").dataset.menuReady="";return;}
-if(user.uid!==ADMIN_UID){try{const bs=await getDoc(doc(db,"blockedUsers",user.uid));if(bs.exists()){await signOut(auth);$("authArea").classList.remove("hidden");message("আপনার অ্যাকাউন্ট ব্লক করা হয়েছে।",true);return;}}catch(e){await signOut(auth);message("অ্যাকাউন্ট যাচাই করা যায়নি।",true);return;}}
-if(user.uid===ADMIN_UID){
-$("adminArea").classList.remove("hidden");await loadAdmin();await loadAdminBroadcasts();await loadAdminInstallments();await loadAdminWithdrawals();
-setupFeatureMenu("adminArea",["📢 ঘোষণা পাঠান","📊 আবেদনের হিসাব","🔎 কাস্টমার ও ব্লক/আনব্লক","💰 কিস্তি যাচাই","💸 উত্তোলন ব্যবস্থাপনা","✉️ ব্যক্তিগত মেসেজ"]);
-}else{
-$("userArea").classList.remove("hidden");$("userEmail").textContent=user.email||"";$("profileEmail").textContent=user.email||"";
-await loadMyApplication(user);await loadMyMoneyData(user);await loadCustomerMessages(user);await loadGlobalNotices();
-setupFeatureMenu("userArea",["👤 আমার প্রোফাইল","👋 অ্যাকাউন্ট ও লগআউট","🔐 পাসওয়ার্ড পরিবর্তন","📝 লোনের আবেদন","📄 আমার আবেদন","💰 কিস্তি জমা","📚 কিস্তির ইতিহাস","💸 টাকা উত্তোলন","📚 উত্তোলনের ইতিহাস","📢 সবার জন্য ঘোষণা","🔔 অ্যাডমিনের মেসেজ"]);
-}
-});
-
-/* লোন আবেদন */
-$("applicationForm").onsubmit=async e=>{e.preventDefault();const user=auth.currentUser;if(!user)return message("আগে লগইন করুন।",true);const btn=$("submitApplication");btn.disabled=true;
-try{const bs=await getDoc(doc(db,"blockedUsers",user.uid));if(bs.exists()){await signOut(auth);return message("আপনার অ্যাকাউন্ট ব্লক করা হয়েছে।",true);}
-const ref=doc(db,"applications",user.uid),old=await getDoc(ref);if(old.exists())return message("আপনার আগে থেকেই একটি আবেদন জমা আছে।",true);
-const amount=Number($("amount").value);if(!Number.isFinite(amount)||amount<=0)throw new Error("সঠিক টাকার পরিমাণ লিখুন।");
-await setDoc(ref,{uid:user.uid,email:user.email||"",name:$("fullName").value.trim(),phone:$("phone").value.trim(),amount,reason:$("reason").value.trim(),status:"pending",createdAt:serverTimestamp()});
-$("applicationForm").reset();message("আবেদন জমা হয়েছে।");await loadMyApplication(user);
-}catch(e){message("আবেদন জমা হয়নি: "+e.message,true);}finally{btn.disabled=false;}
-};
-
-async function loadMyApplication(user){
-const area=$("myApplication");
-try{const snap=await getDoc(doc(db,"applications",user.uid));
-if(!snap.exists()){currentApplication=null;area.textContent="আপনি এখনো আবেদন জমা দেননি।";$("profileName").textContent="নাম দেওয়া হয়নি";$("profilePhone").textContent="-";$("profileAmount").textContent="-";$("profileStatus").textContent="আবেদন নেই";$("profileAvatar").textContent=(user.email||"R").charAt(0).toUpperCase();await updateWithdrawBalance();return;}
-const d=snap.data();currentApplication=d;$("profileName").textContent=d.name||"গ্রাহক";$("profilePhone").textContent=d.phone||"-";$("profileAmount").textContent=money(d.amount);$("profileStatus").textContent=statusText(d.status);$("profileAvatar").textContent=(d.name||"R").charAt(0).toUpperCase();
-area.innerHTML=`<div class="application"><p><b>নাম:</b> ${safe(d.name)}</p><p><b>মোবাইল:</b> ${safe(d.phone)}</p><p><b>চাওয়া টাকা:</b> ${money(d.amount)}</p><p><b>অবস্থা:</b> <span class="status ${statusClass(d.status)}">${statusText(d.status)}</span></p>${d.adminReason?`<p><b>অ্যাডমিনের মন্তব্য:</b> ${safe(d.adminReason)}</p>`:""}</div>`;
-await updateWithdrawBalance();
-}catch(e){area.textContent="তথ্য লোড হয়নি: "+e.message;}
-}
-async function updateWithdrawBalance(){
-const approved=currentApplication?.status==="approved"?Number(currentApplication.amount||0):0;
-if($("approvedLoanAmount"))$("approvedLoanAmount").textContent=approved>0?money(approved):"অনুমোদনের অপেক্ষায়";
-if($("withdrawApprovedAmount"))$("withdrawApprovedAmount").textContent=money(approved);
-}
-
-/* কিস্তি ও উত্তোলনের ইতিহাস */
-async function loadMyMoneyData(user){
-try{const [p,w]=await Promise.all([getDocs(query(collection(db,"installmentPayments"),where("uid","==",user.uid))),getDocs(query(collection(db,"withdrawalRequests"),where("uid","==",user.uid)))]);
-myInstallmentData=[];p.forEach(x=>myInstallmentData.push({id:x.id,...x.data()}));myWithdrawalData=[];w.forEach(x=>myWithdrawalData.push({id:x.id,...x.data()}));
-myInstallmentData.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));myWithdrawalData.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
-showRows("myInstallments",myInstallmentData);showRows("myWithdrawals",myWithdrawalData);
-}catch(e){message("লেনদেনের তথ্য লোড হয়নি: "+e.message,true);}
-}
-
-/* কিস্তি জমা */
-$("installmentForm").onsubmit=async e=>{e.preventDefault();const user=auth.currentUser;if(!user)return message("আগে লগইন করুন।",true);
-const amount=Number($("installmentAmount").value),txId=$("installmentTx").value.trim();if(amount<=0||!txId)return message("সঠিক টাকার পরিমাণ ও Transaction ID দিন।",true);
-const btn=$("installmentBtn");btn.disabled=true;
-try{await addDoc(collection(db,"installmentPayments"),{uid:user.uid,amount,txId,recipient:ROCKET_NUMBER,status:"pending",createdAt:serverTimestamp()});$("installmentForm").reset();message("কিস্তির তথ্য জমা হয়েছে। যাচাই শেষে অবস্থা জানানো হবে।");await loadMyMoneyData(user);}
-catch(e){message("জমা হয়নি: "+e.message,true);}finally{btn.disabled=false;}
-};
-
-/* ঘোষণা ও গ্রাহকের মেসেজ */
-async function loadGlobalNotices(){try{const snap=await getDocs(query(collection(db,"messages"),where("toUid","==","all")));const items=[];snap.forEach(x=>items.push(x.data()));items.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));$("globalNotices").innerHTML=items.length?items.map(d=>`<div class="msg global-msg"><b>📢 ঘোষণা</b><p>${safe(d.text)}</p><span class="muted">${dateText(d.createdAt)}</span></div>`).join(""):"এখনো কোনো ঘোষণা নেই।";}catch(e){$("globalNotices").textContent="ঘোষণা লোড হয়নি: "+e.message;}}
-async function loadCustomerMessages(user){try{const snap=await getDocs(query(collection(db,"messages"),where("toUid","==",user.uid)));const items=[];snap.forEach(x=>items.push(x.data()));items.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));$("customerMessages").innerHTML=items.length?items.map(d=>`<div class="msg"><b>🔔 ${d.type==="private"?"ব্যক্তিগত মেসেজ":"বার্তা"}</b><p>${safe(d.text)}</p><span class="muted">${dateText(d.createdAt)}</span></div>`).join(""):"এখনো কোনো মেসেজ নেই।";}catch(e){$("customerMessages").textContent="মেসেজ লোড হয়নি: "+e.message;}}
-$("refreshMessages").onclick=async()=>{if(auth.currentUser){await loadCustomerMessages(auth.currentUser);await loadGlobalNotices();}};
-
-/* অ্যাডমিন ঘোষণা */
-$("broadcastBtn").onclick=async()=>{if(auth.currentUser?.uid!==ADMIN_UID)return message("Admin অনুমতি নেই।",true);const text=$("broadcastText").value.trim();if(!text)return message("ঘোষণা লিখুন।",true);
-try{await addDoc(collection(db,"messages"),{toUid:"all",text,createdAt:serverTimestamp(),fromAdmin:true,type:"broadcast"});$("broadcastText").value="";message("ঘোষণা পাঠানো হয়েছে।");await loadAdminBroadcasts();}catch(e){message("পাঠানো যায়নি: "+e.message,true);}};
-async function loadAdminBroadcasts(){try{const snap=await getDocs(query(collection(db,"messages"),where("toUid","==","all")));const items=[];snap.forEach(x=>items.push({id:x.id,...x.data()}));$("adminBroadcastList").innerHTML=items.map(d=>`<div class="application"><p>${safe(d.text)}</p><button class="danger" data-del-broadcast="${safe(d.id)}">ডিলিট</button></div>`).join("");$("adminBroadcastList").querySelectorAll("[data-del-broadcast]").forEach(b=>{b.onclick=async()=>{if(!confirm("ঘোষণা ডিলিট করবেন?"))return;await deleteDoc(doc(db,"messages",b.dataset.delBroadcast));await loadAdminBroadcasts();message("ঘোষণা ডিলিট হয়েছে।");};});}catch(e){$("adminBroadcastList").textContent=e.message;}}
-
-/* অ্যাডমিন গ্রাহক তালিকা ও ব্লক */
-async function loadAdmin(){if(auth.currentUser?.uid!==ADMIN_UID)return;
-try{const [snaps,bs]=await Promise.all([getDocs(collection(db,"applications")),getDocs(collection(db,"blockedUsers"))]);blockedUsers.clear();bs.forEach(x=>blockedUsers.set(x.id,x.data()));adminApplications=[];let total=0,pending=0,approved=0,rejected=0,requested=0;
-snaps.forEach(x=>{const d=x.data();adminApplications.push({uid:x.id,data:d});total++;requested+=Number(d.amount||0);if(d.status==="approved")approved++;else if(d.status==="rejected")rejected++;else pending++;});
-$("totalApps").textContent=total;$("pendingApps").textContent=pending;$("approvedApps").textContent=approved;$("rejectedApps").textContent=rejected;$("totalRequested").textContent=money(requested);renderAdminList();await loadPrivateMessageUsers();await loadAdminWithdrawalUsers();
-}catch(e){$("adminList").textContent="লোড হয়নি: "+e.message;}
-}
-function renderAdminList(){const search=$("adminSearch").value.trim().toLowerCase();const filtered=adminApplications.filter(({uid,data:d})=>[d.name,d.phone,d.email,uid].join(" ").toLowerCase().includes(search));$("adminList").innerHTML="";if(!filtered.length){$("adminList").textContent="কোনো আবেদন পাওয়া যায়নি।";return;}
-filtered.forEach(({uid,data:d})=>{const card=document.createElement("div");card.className="application";card.innerHTML=`<p><b>নাম:</b> ${safe(d.name)}</p><p><b>ইমেইল:</b> ${safe(d.email)}</p><p><b>মোবাইল:</b> ${safe(d.phone)}</p><p><b>আবেদনের টাকা:</b> ${money(d.amount)}</p><p><b>অবস্থা:</b> ${statusText(d.status)}</p><p class="muted">UID: ${safe(uid)}</p>`;
-const approve=document.createElement("button");approve.textContent="আবেদন গ্রহণ";approve.disabled=d.status==="approved";approve.onclick=()=>changeApplication(uid,"approved");
-const reject=document.createElement("button");reject.textContent="বাতিল";reject.className="danger";reject.disabled=d.status==="rejected";reject.onclick=()=>changeApplication(uid,"rejected");
-const isBlocked=blockedUsers.has(uid);const blockBtn=document.createElement("button");blockBtn.textContent=isBlocked?"আনব্লক করুন":"ব্লক করুন";blockBtn.className=isBlocked?"secondary":"danger";blockBtn.onclick=()=>toggleBlock(uid);
-const blockStatus=document.createElement("p");blockStatus.textContent=isBlocked?"🔴 অ্যাকাউন্ট ব্লক করা আছে":"🟢 অ্যাকাউন্ট চালু আছে";card.append(approve,reject,blockStatus,blockBtn);$("adminList").append(card);});
-}
+onAuthStateChanged(auth,async user=>{$("authArea").classList.toggle("hidden",!!user);$("userArea").classList.add("hidden");$("adminArea").classList.add("hidden");if(!user){$("userArea").dataset.menuReady="";$("adminArea").dataset.menuReady="";return}
+if(user.uid!==ADMIN_UID){try{const b=await getDoc(doc(db,"blockedUsers",user.uid));if(b.exists()){await signOut(auth);$("authArea").classList.remove("hidden");message("আপনার অ্যাকাউন্ট ব্লক করা হয়েছে।",true);return}}catch(e){await signOut(auth);message("অ্যাকাউন্ট যাচাই করা যায়নি।",true);return}}
+if(user.uid===ADMIN_UID){$("adminArea").classList.remove("hidden");await loadAdmin();await loadAdminBroadcasts();await loadAdminInstallments();await loadAdminWithdrawals();setupFeatureMenu("adminArea",["📢 ঘোষণা পাঠান","📊 আবেদনের হিসাব","🔎 কাস্টমার ও ব্লক/আনব্লক","💰 কিস্তি যাচাই","💸 উত্তোলন ব্যবস্থাপনা","✉️ ব্যক্তিগত মেসেজ"])}
+else{$("userArea").classList.remove("hidden");$("userEmail").textContent=user.email||"";$("profileEmail").textContent=user.email||"";await loadMyApplication(user);await loadMyMoneyData(user);await loadCustomerMessages(user);await loadGlobalNotices();setupFeatureMenu("userArea",["👤 আমার প্রোফাইল","👋 অ্যাকাউন্ট ও লগআউট","🔐 পাসওয়ার্ড পরিবর্তন","📝 লোনের আবেদন","📄 আমার আবেদন","💰 কিস্তি জমা","📚 কিস্তির ইতিহাস","💸 টাকা উত্তোলন","📚 উত্তোলনের ইতিহাস","📢 সবার জন্য ঘোষণা","🔔 অ্যাডমিনের মেসেজ"])}});
+$("applicationForm").onsubmit=async e=>{e.preventDefault();const u=auth.currentUser;if(!u)return message("আগে লগইন করুন।",true);const b=$("submitApplication");b.disabled=true;try{const bs=await getDoc(doc(db,"blockedUsers",u.uid));if(bs.exists()){await signOut(auth);return message("আপনার অ্যাকাউন্ট ব্লক করা হয়েছে।",true)}const ref=doc(db,"applications",u.uid),old=await getDoc(ref);if(old.exists())return message("আপনার আগে থেকেই একটি আবেদন জমা আছে।",true);const amount=Number($("amount").value);if(!Number.isFinite(amount)||amount<=0)throw new Error("সঠিক টাকার পরিমাণ লিখুন।");await setDoc(ref,{uid:u.uid,email:u.email||"",name:$("fullName").value.trim(),phone:$("phone").value.trim(),amount,reason:$("reason").value.trim(),status:"pending",createdAt:serverTimestamp()});$("applicationForm").reset();message("আবেদন জমা হয়েছে।");await loadMyApplication(u)}catch(e){message("আবেদন জমা হয়নি: "+e.message,true)}finally{b.disabled=false}};
+async function loadMyApplication(u){const area=$("myApplication");try{const s=await getDoc(doc(db,"applications",u.uid));if(!s.exists()){currentApplication=null;area.textContent="আপনি এখনো আবেদন জমা দেননি।";$("profileName").textContent="নাম দেওয়া হয়নি";$("profilePhone").textContent="-";$("profileAmount").textContent="-";$("profileStatus").textContent="আবেদন নেই";$("profileAvatar").textContent=(u.email||"R").charAt(0).toUpperCase();await updateWithdrawBalance();return}const d=s.data();currentApplication=d;$("profileName").textContent=d.name||"গ্রাহক";$("profilePhone").textContent=d.phone||"-";$("profileAmount").textContent=money(d.amount);$("profileStatus").textContent=statusText(d.status);$("profileAvatar").textContent=(d.name||"R").charAt(0).toUpperCase();area.innerHTML=`<div class="application"><p><b>নাম:</b> ${safe(d.name)}</p><p><b>মোবাইল:</b> ${safe(d.phone)}</p><p><b>চাওয়া টাকা:</b> ${money(d.amount)}</p><p><b>অবস্থা:</b> <span class="status ${statusClass(d.status)}">${statusText(d.status)}</span></p>${d.adminReason?`<p><b>অ্যাডমিনের মন্তব্য:</b> ${safe(d.adminReason)}</p>`:""}</div>`;await updateWithdrawBalance()}catch(e){area.textContent="তথ্য লোড হয়নি: "+e.message}}
+async function updateWithdrawBalance(){const approved=currentApplication?.status==="approved"?Number(currentApplication.amount||0):0,used=myWithdrawalData.filter(d=>["pending","approved","paid"].includes(d.status)).reduce((s,d)=>s+Number(d.amount||0),0),balance=Math.max(0,approved-used);$("approvedLoanAmount").textContent=approved>0?money(approved):"অনুমোদনের অপেক্ষায়";$("withdrawApprovedAmount").textContent=money(approved);$("withdrawAvailableAmount").textContent=money(balance);$("withdrawalForm").classList.toggle("hidden",approved<=0||balance<=0)}
+async function loadMyMoneyData(u){try{const [p,w]=await Promise.all([getDocs(query(collection(db,"installmentPayments"),where("uid","==",u.uid))),getDocs(query(collection(db,"withdrawalRequests"),where("uid","==",u.uid)))]);myInstallmentData=[];p.forEach(x=>myInstallmentData.push({id:x.id,...x.data()}));myWithdrawalData=[];w.forEach(x=>myWithdrawalData.push({id:x.id,...x.data()}));const sort=(a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0);myInstallmentData.sort(sort);myWithdrawalData.sort(sort);showRows("myInstallments",myInstallmentData);showRows("myWithdrawals",myWithdrawalData);await updateWithdrawBalance()}catch(e){message("লেনদেনের তথ্য লোড হয়নি: "+e.message,true)}}
+$("withdrawalForm").onsubmit=async e=>{e.preventDefault();const u=auth.currentUser;if(!u)return message("আগে লগইন করুন।",true);const amount=Number($("customerWithdrawAmount").value),rocket=$("customerWithdrawRocket").value.trim();if(!Number.isFinite(amount)||amount<=0||rocket.length<8)return message("সঠিক টাকার পরিমাণ ও Rocket নম্বর দিন।",true);const b=$("customerWithdrawBtn");b.disabled=true;try{const a=await getDoc(doc(db,"applications",u.uid));if(!a.exists()||a.data().status!=="approved")throw new Error("আপনার ঋণ এখনো অনুমোদিত হয়নি।");const s=await getDocs(query(collection(db,"withdrawalRequests"),where("uid","==",u.uid)));let used=0;s.forEach(x=>{const d=x.data();if(["pending","approved","paid"].includes(d.status))used+=Number(d.amount||0)});const balance=Math.max(0,Number(a.data().amount||0)-used);if(amount>balance)throw new Error("আপনার অবশিষ্ট উত্তোলনযোগ্য টাকা "+money(balance));await addDoc(collection(db,"withdrawalRequests"),{uid:u.uid,amount,rocket,status:"pending",createdAt:serverTimestamp()});$("withdrawalForm").reset();message("উত্তোলনের আবেদন জমা হয়েছে।");await loadMyMoneyData(u)}catch(e){message("আবেদন জমা হয়নি: "+e.message,true)}finally{b.disabled=false}};
+$("installmentForm").onsubmit=async e=>{e.preventDefault();const u=auth.currentUser;if(!u)return message("আগে লগইন করুন।",true);const amount=Number($("installmentAmount").value),txId=$("installmentTx").value.trim();if(amount<=0||!txId)return message("সঠিক টাকার পরিমাণ ও Transaction ID দিন।",true);const b=$("installmentBtn");b.disabled=true;try{await addDoc(collection(db,"installmentPayments"),{uid:u.uid,amount,txId,recipient:ROCKET_NUMBER,status:"pending",createdAt:serverTimestamp()});$("installmentForm").reset();message("কিস্তির তথ্য জমা হয়েছে।");await loadMyMoneyData(u)}catch(e){message("জমা হয়নি: "+e.message,true)}finally{b.disabled=false}};
+async function loadGlobalNotices(){try{const s=await getDocs(query(collection(db,"messages"),where("toUid","==","all"))),a=[];s.forEach(x=>a.push(x.data()));a.sort((x,y)=>(y.createdAt?.toMillis?.()||0)-(x.createdAt?.toMillis?.()||0));$("globalNotices").innerHTML=a.length?a.map(d=>`<div class="msg global-msg"><b>📢 ঘোষণা</b><p>${safe(d.text)}</p><span class="muted">${dateText(d.createdAt)}</span></div>`).join(""):"এখনো কোনো ঘোষণা নেই।"}catch(e){$("globalNotices").textContent="ঘোষণা লোড হয়নি: "+e.message}}
+async function loadCustomerMessages(u){try{const s=await getDocs(query(collection(db,"messages"),where("toUid","==",u.uid))),a=[];s.forEach(x=>a.push(x.data()));a.sort((x,y)=>(y.createdAt?.toMillis?.()||0)-(x.createdAt?.toMillis?.()||0));$("customerMessages").innerHTML=a.length?a.map(d=>`<div class="msg"><b>🔔 ${d.type==="private"?"ব্যক্তিগত মেসেজ":"বার্তা"}</b><p>${safe(d.text)}</p><span class="muted">${dateText(d.createdAt)}</span></div>`).join(""):"এখনো কোনো মেসেজ নেই।"}catch(e){$("customerMessages").textContent="মেসেজ লোড হয়নি: "+e.message}}
+$("refreshMessages").onclick=async()=>{if(auth.currentUser){await loadCustomerMessages(auth.currentUser);await loadGlobalNotices()}};
+$("broadcastBtn").onclick=async()=>{if(auth.currentUser?.uid!==ADMIN_UID)return message("Admin অনুমতি নেই।",true);const t=$("broadcastText").value.trim();if(!t)return message("ঘোষণা লিখুন।",true);try{await addDoc(collection(db,"messages"),{toUid:"all",text:t,createdAt:serverTimestamp(),fromAdmin:true,type:"broadcast"});$("broadcastText").value="";message("ঘোষণা পাঠানো হয়েছে।");await loadAdminBroadcasts()}catch(e){message("পাঠানো যায়নি: "+e.message,true)}};
+async function loadAdminBroadcasts(){try{const s=await getDocs(query(collection(db,"messages"),where("toUid","==","all"))),a=[];s.forEach(x=>a.push({id:x.id,...x.data()}));$("adminBroadcastList").innerHTML=a.map(d=>`<div class="application"><p>${safe(d.text)}</p><button class="danger" data-del-broadcast="${safe(d.id)}">ডিলিট</button></div>`).join("");$("adminBroadcastList").querySelectorAll("[data-del-broadcast]").forEach(b=>b.onclick=async()=>{if(!confirm("ঘোষণা ডিলিট করবেন?"))return;await deleteDoc(doc(db,"messages",b.dataset.delBroadcast));await loadAdminBroadcasts();message("ঘোষণা ডিলিট হয়েছে।")})}catch(e){$("adminBroadcastList").textContent=e.message}}
+async function loadAdmin(){if(auth.currentUser?.uid!==ADMIN_UID)return;try{const [s,bs]=await Promise.all([getDocs(collection(db,"applications")),getDocs(collection(db,"blockedUsers"))]);blockedUsers.clear();bs.forEach(x=>blockedUsers.set(x.id,x.data()));adminApplications=[];let total=0,pending=0,approved=0,rejected=0,requested=0;s.forEach(x=>{const d=x.data();adminApplications.push({uid:x.id,data:d});total++;requested+=Number(d.amount||0);if(d.status==="approved")approved++;else if(d.status==="rejected")rejected++;else pending++});$("totalApps").textContent=total;$("pendingApps").textContent=pending;$("approvedApps").textContent=approved;$("rejectedApps").textContent=rejected;$("totalRequested").textContent=money(requested);renderAdminList();await loadPrivateMessageUsers()}catch(e){$("adminList").textContent="লোড হয়নি: "+e.message}}
+function renderAdminList(){const q=$("adminSearch").value.trim().toLowerCase(),a=adminApplications.filter(({uid,data:d})=>[d.name,d.phone,d.email,uid].join(" ").toLowerCase().includes(q));$("adminList").innerHTML="";if(!a.length){$("adminList").textContent="কোনো আবেদন পাওয়া যায়নি।";return}a.forEach(({uid,data:d})=>{const c=document.createElement("div");c.className="application";c.innerHTML=`<p><b>নাম:</b> ${safe(d.name)}</p><p><b>ইমেইল:</b> ${safe(d.email)}</p><p><b>মোবাইল:</b> ${safe(d.phone)}</p><p><b>আবেদনের টাকা:</b> ${money(d.amount)}</p><p><b>অবস্থা:</b> ${statusText(d.status)}</p><p class="muted">UID: ${safe(uid)}</p>`;const a=document.createElement("button");a.textContent="আবেদন গ্রহণ";a.disabled=d.status==="approved";a.onclick=()=>changeApplication(uid,"approved");const r=document.createElement("button");r.textContent="বাতিল";r.className="danger";r.disabled=d.status==="rejected";r.onclick=()=>changeApplication(uid,"rejected");const blocked=blockedUsers.has(uid),bb=document.createElement("button");bb.textContent=blocked?"আনব্লক করুন":"ব্লক করুন";bb.className=blocked?"secondary":"danger";bb.onclick=()=>toggleBlock(uid);const p=document.createElement("p");p.textContent=blocked?"🔴 অ্যাকাউন্ট ব্লক করা আছে":"🟢 অ্যাকাউন্ট চালু আছে";c.append(a,r,p,bb);$("adminList").append(c)})}
 $("adminSearch").oninput=renderAdminList;$("refreshAdmin").onclick=loadAdmin;
-async function toggleBlock(uid){if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);try{if(blockedUsers.has(uid)){if(!confirm("এই কাস্টমারকে আনব্লক করবেন?"))return;await deleteDoc(doc(db,"blockedUsers",uid));blockedUsers.delete(uid);message("কাস্টমার আনব্লক হয়েছে।");}else{if(!confirm("এই কাস্টমারকে ব্লক করবেন?"))return;await setDoc(doc(db,"blockedUsers",uid),{uid,blocked:true,blockedBy:ADMIN_UID,createdAt:serverTimestamp()});blockedUsers.set(uid,{uid,blocked:true});message("কাস্টমার ব্লক হয়েছে।");}renderAdminList();}catch(e){message("পরিবর্তন হয়নি: "+e.message,true);}}
-async function changeApplication(uid,status){if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);const reason=status==="rejected"?(prompt("বাতিলের কারণ লিখুন:")||""):"";if(!confirm(status==="approved"?"আবেদন অনুমোদন করবেন?":"আবেদন বাতিল করবেন?"))return;
-try{await updateDoc(doc(db,"applications",uid),{status,adminReason:reason,updatedAt:serverTimestamp()});await addDoc(collection(db,"messages"),{toUid:uid,text:status==="approved"?"আপনার আবেদন অনুমোদিত হয়েছে।":"আপনার আবেদন বাতিল হয়েছে। "+reason,createdAt:serverTimestamp(),fromAdmin:true,type:"private"});message("আবেদনের অবস্থা পরিবর্তন হয়েছে।");await loadAdmin();}catch(e){message("পরিবর্তন হয়নি: "+e.message,true);}}
-
-/* নির্দিষ্ট কাস্টমার মেসেজ */
-async function loadPrivateMessageUsers(){const select=$("privateMessageUser");select.innerHTML='<option value="">কাস্টমার নির্বাচন করুন</option>';adminApplications.forEach(({uid,data})=>{const option=document.createElement("option");option.value=uid;option.textContent=(data.name||"নাম নেই")+" - "+(data.phone||uid);select.appendChild(option);});}
-$("privateMessageBtn").onclick=async()=>{if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);const uid=$("privateMessageUser").value,text=$("privateMessageText").value.trim();if(!uid||!text)return message("কাস্টমার ও মেসেজ নির্বাচন করুন।",true);
-try{await addDoc(collection(db,"messages"),{toUid:uid,text,createdAt:serverTimestamp(),fromAdmin:true,type:"private"});$("privateMessageText").value="";message("ব্যক্তিগত মেসেজ পাঠানো হয়েছে।");}catch(e){message("মেসেজ পাঠানো যায়নি: "+e.message,true);}};
-
-/* অ্যাডমিন কিস্তি যাচাই */
-async function loadAdminInstallments(){if(auth.currentUser?.uid!==ADMIN_UID)return;try{const snap=await getDocs(collection(db,"installmentPayments"));const items=[];snap.forEach(x=>items.push({id:x.id,...x.data()}));items.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));const area=$("adminInstallments");area.innerHTML="";if(!items.length){area.textContent="কোনো কিস্তির আবেদন নেই。";return;}
-items.forEach(d=>{const c=document.createElement("div");c.className="application";c.innerHTML=`<p><b>গ্রাহক UID:</b> ${safe(d.uid)}</p><p><b>টাকা:</b> ${money(d.amount)}</p><p><b>Transaction ID:</b> ${safe(d.txId)}</p><p><b>প্রাপকের Rocket:</b> ${ROCKET_NUMBER}</p><p><b>অবস্থা:</b> ${statusText(d.status)}</p><p class="muted">${dateText(d.createdAt)}</p>`;
-if(d.status==="pending"){const a=document.createElement("button");a.textContent="যাচাই করে গ্রহণ";a.onclick=()=>reviewPayment(d.id,"approved");const r=document.createElement("button");r.textContent="বাতিল";r.className="danger";r.onclick=()=>reviewPayment(d.id,"rejected");c.append(a,r);}area.append(c);});}catch(e){$("adminInstallments").textContent="লোড হয়নি: "+e.message;}}
-async function reviewPayment(id,status){if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);const note=prompt("মন্তব্য (ঐচ্ছিক):")||"";if(!confirm(status==="approved"?"লেনদেন যাচাই করে গ্রহণ করেছেন?":"কিস্তির আবেদন বাতিল করবেন?"))return;try{await updateDoc(doc(db,"installmentPayments",id),{status,adminNote:note,verifiedAt:serverTimestamp()});message("কিস্তির অবস্থা আপডেট হয়েছে।");await loadAdminInstallments();}catch(e){message("আপডেট হয়নি: "+e.message,true);}}
+async function toggleBlock(uid){if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);try{if(blockedUsers.has(uid)){if(!confirm("এই কাস্টমারকে আনব্লক করবেন?"))return;await deleteDoc(doc(db,"blockedUsers",uid));blockedUsers.delete(uid);message("কাস্টমার আনব্লক হয়েছে।")}else{if(!confirm("এই কাস্টমারকে ব্লক করবেন?"))return;await setDoc(doc(db,"blockedUsers",uid),{uid,blocked:true,blockedBy:ADMIN_UID,createdAt:serverTimestamp()});blockedUsers.set(uid,{uid,blocked:true});message("কাস্টমার ব্লক হয়েছে।")}renderAdminList()}catch(e){message("পরিবর্তন হয়নি: "+e.message,true)}}
+async function changeApplication(uid,status){if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);const reason=status==="rejected"?(prompt("বাতিলের কারণ লিখুন:")||""):"";if(!confirm(status==="approved"?"আবেদন অনুমোদন করবেন?":"আবেদন বাতিল করবেন?"))return;try{await updateDoc(doc(db,"applications",uid),{status,adminReason:reason,updatedAt:serverTimestamp()});await addDoc(collection(db,"messages"),{toUid:uid,text:status==="approved"?"আপনার আবেদন অনুমোদিত হয়েছে।":"আপনার আবেদন বাতিল হয়েছে। "+reason,createdAt:serverTimestamp(),fromAdmin:true,type:"private"});message("আবেদনের অবস্থা পরিবর্তন হয়েছে।");await loadAdmin()}catch(e){message("পরিবর্তন হয়নি: "+e.message,true)}}
+async function loadPrivateMessageUsers(){const s=$("privateMessageUser");s.innerHTML='<option value="">কাস্টমার নির্বাচন করুন</option>';adminApplications.forEach(({uid,data})=>{const o=document.createElement("option");o.value=uid;o.textContent=(data.name||"নাম নেই")+" - "+(data.phone||uid);s.appendChild(o)})}
+$("privateMessageBtn").onclick=async()=>{if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);const uid=$("privateMessageUser").value,t=$("privateMessageText").value.trim();if(!uid||!t)return message("কাস্টমার ও মেসেজ নির্বাচন করুন।",true);try{await addDoc(collection(db,"messages"),{toUid:uid,text:t,createdAt:serverTimestamp(),fromAdmin:true,type:"private"});$("privateMessageText").value="";message("ব্যক্তিগত মেসেজ পাঠানো হয়েছে।")}catch(e){message("মেসেজ পাঠানো যায়নি: "+e.message,true)}};
+async function loadAdminInstallments(){if(auth.currentUser?.uid!==ADMIN_UID)return;try{const s=await getDocs(collection(db,"installmentPayments")),a=[];s.forEach(x=>a.push({id:x.id,...x.data()}));a.sort((x,y)=>(y.createdAt?.toMillis?.()||0)-(x.createdAt?.toMillis?.()||0));const area=$("adminInstallments");area.innerHTML="";if(!a.length){area.textContent="কোনো কিস্তির আবেদন নেই।";return}a.forEach(d=>{const c=document.createElement("div");c.className="application";c.innerHTML=`<p><b>গ্রাহক UID:</b> ${safe(d.uid)}</p><p><b>টাকা:</b> ${money(d.amount)}</p><p><b>Transaction ID:</b> ${safe(d.txId)}</p><p><b>প্রাপকের Rocket:</b> ${ROCKET_NUMBER}</p><p><b>অবস্থা:</b> ${statusText(d.status)}</p><p class="muted">${dateText(d.createdAt)}</p>`;if(d.status==="pending"){const a=document.createElement("button");a.textContent="যাচাই করে গ্রহণ";a.onclick=()=>reviewPayment(d.id,"approved");const r=document.createElement("button");r.textContent="বাতিল";r.className="danger";r.onclick=()=>reviewPayment(d.id,"rejected");c.append(a,r)}area.append(c)})}catch(e){$("adminInstallments").textContent="লোড হয়নি: "+e.message}}
+async function reviewPayment(id,status){if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);const note=prompt("মন্তব্য (ঐচ্ছিক):")||"";if(!confirm(status==="approved"?"লেনদেন যাচাই করে গ্রহণ করেছেন?":"কিস্তির আবেদন বাতিল করবেন?"))return;try{await updateDoc(doc(db,"installmentPayments",id),{status,adminNote:note,updatedAt:serverTimestamp()});message("কিস্তির অবস্থা আপডেট হয়েছে।");await loadAdminInstallments()}catch(e){message("আপডেট হয়নি: "+e.message,true)}}
 $("refreshInstallments").onclick=loadAdminInstallments;
-
-/* অ্যাডমিন গ্রাহকের উত্তোলনের আবেদন তৈরি করবে */
-async function loadAdminWithdrawalUsers(){const select=$("adminWithdrawUser");select.innerHTML='<option value="">গ্রাহক নির্বাচন করুন</option>';adminApplications.forEach(({uid,data})=>{if(data.status!=="approved")return;const option=document.createElement("option");option.value=uid;option.textContent=(data.name||"নাম নেই")+" - "+(data.phone||uid);select.appendChild(option);});}
-$("createAdminWithdrawal").onclick=async()=>{if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);
-const uid=$("adminWithdrawUser").value,amount=Number($("adminWithdrawAmount").value),rocket=$("adminWithdrawRocket").value.trim();
-if(!uid||!Number.isFinite(amount)||amount<=0||rocket.length<8)return message("গ্রাহক, টাকার পরিমাণ ও সঠিক Rocket নম্বর দিন।",true);
-try{const appSnap=await getDoc(doc(db,"applications",uid));if(!appSnap.exists()||appSnap.data().status!=="approved")return message("গ্রাহকের আবেদন অনুমোদিত নয়।",true);
-const existing=await getDocs(query(collection(db,"withdrawalRequests"),where("uid","==",uid)));let used=0;existing.forEach(x=>{const d=x.data();if(["pending","approved","paid"].includes(d.status))used+=Number(d.amount||0);});
-const balance=Math.max(0,Number(appSnap.data().amount||0)-used);if(amount>balance)return message("গ্রাহকের অবশিষ্ট অনুমোদিত সীমা "+money(balance),true);
-await addDoc(collection(db,"withdrawalRequests"),{uid,amount,rocket,status:"pending",createdAt:serverTimestamp(),createdByAdmin:ADMIN_UID});
-$("adminWithdrawAmount").value="";$("adminWithdrawRocket").value="";$("adminWithdrawUser").value="";message("উত্তোলনের আবেদন তৈরি হয়েছে।");await loadAdminWithdrawals();
-}catch(e){message("আবেদন তৈরি হয়নি: "+e.message,true);}
-};
-
-/* উত্তোলনের আবেদন তালিকা ও পেমেন্ট স্ট্যাটাস */
-async function loadAdminWithdrawals(){if(auth.currentUser?.uid!==ADMIN_UID)return;try{const snap=await getDocs(collection(db,"withdrawalRequests"));const items=[];snap.forEach(x=>items.push({id:x.id,...x.data()}));items.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));const area=$("adminWithdrawals");area.innerHTML="";if(!items.length){area.textContent="কোনো উত্তোলনের আবেদন নেই।";return;}
-items.forEach(d=>{const c=document.createElement("div");c.className="application";c.innerHTML=`<p><b>গ্রাহক UID:</b> ${safe(d.uid)}</p><p><b>টাকা:</b> ${money(d.amount)}</p><p><b>গ্রাহকের Rocket:</b> ${safe(d.rocket)}</p><p><b>অবস্থা:</b> ${statusText(d.status)}</p><p class="muted">${dateText(d.createdAt)}</p>`;
-if(d.status==="pending"){const a=document.createElement("button");a.textContent="আবেদন অনুমোদন";a.onclick=()=>reviewWithdrawal(d.id,"approved");const r=document.createElement("button");r.textContent="বাতিল";r.className="danger";r.onclick=()=>reviewWithdrawal(d.id,"rejected");c.append(a,r);}
-if(d.status==="approved"){const paid=document.createElement("button");paid.textContent="টাকা পাঠানো হয়েছে";paid.onclick=()=>reviewWithdrawal(d.id,"paid");c.append(paid);}
-area.append(c);});}catch(e){$("adminWithdrawals").textContent="লোড হয়নি: "+e.message;}}
-async function reviewWithdrawal(id,status){if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);if(status==="paid"&&!confirm("আপনি কি সত্যিই গ্রাহককে Rocket-এ টাকা পাঠিয়েছেন?"))return;if(status!=="paid"&&!confirm(status==="approved"?"উত্তোলন অনুমোদন করবেন?":"উত্তোলন বাতিল করবেন?"))return;const note=prompt("মন্তব্য (ঐচ্ছিক):")||"";try{await updateDoc(doc(db,"withdrawalRequests",id),{status,adminNote:note,updatedAt:serverTimestamp()});message(status==="paid"?"টাকা পাঠানো হয়েছে হিসেবে চিহ্নিত হয়েছে।":"উত্তোলনের অবস্থা আপডেট হয়েছে।");await loadAdminWithdrawals();}catch(e){message("আপডেট হয়নি: "+e.message,true);}}
+async function loadAdminWithdrawals(){if(auth.currentUser?.uid!==ADMIN_UID)return;try{const s=await getDocs(collection(db,"withdrawalRequests")),a=[];s.forEach(x=>a.push({id:x.id,...x.data()}));a.sort((x,y)=>(y.createdAt?.toMillis?.()||0)-(x.createdAt?.toMillis?.()||0));const area=$("adminWithdrawals");area.innerHTML="";if(!a.length){area.textContent="কোনো উত্তোলনের আবেদন নেই।";return}a.forEach(d=>{const c=document.createElement("div");c.className="application";c.innerHTML=`<p><b>গ্রাহক UID:</b> ${safe(d.uid)}</p><p><b>টাকা:</b> ${money(d.amount)}</p><p><b>গ্রাহকের Rocket:</b> ${safe(d.rocket)}</p><p><b>অবস্থা:</b> <span class="status ${statusClass(d.status)}">${statusText(d.status)}</span></p><p class="muted">${dateText(d.createdAt)}</p>`;if(d.status==="pending"){const a=document.createElement("button");a.textContent="আবেদন অনুমোদন";a.onclick=()=>reviewWithdrawal(d.id,"approved");const r=document.createElement("button");r.textContent="বাতিল";r.className="danger";r.onclick=()=>reviewWithdrawal(d.id,"rejected");c.append(a,r)}if(d.status==="approved"){const p=document.createElement("button");p.textContent="টাকা পাঠানো হয়েছে";p.onclick=()=>reviewWithdrawal(d.id,"paid");c.append(p)}area.append(c)})}catch(e){$("adminWithdrawals").textContent="লোড হয়নি: "+e.message}}
+async function reviewWithdrawal(id,status){if(auth.currentUser?.uid!==ADMIN_UID)return message("অনুমতি নেই।",true);if(status==="paid"&&!confirm("আপনি কি সত্যিই গ্রাহককে Rocket-এ টাকা পাঠিয়েছেন?"))return;if(status!=="paid"&&!confirm(status==="approved"?"উত্তোলন অনুমোদন করবেন?":"উত্তোলন বাতিল করবেন?"))return;const note=prompt("মন্তব্য (ঐচ্ছিক):")||"";try{await updateDoc(doc(db,"withdrawalRequests",id),{status,adminNote:note,updatedAt:serverTimestamp()});message(status==="paid"?"টাকা পাঠানো হয়েছে হিসেবে চিহ্নিত হয়েছে।":"উত্তোলনের অবস্থা আপডেট হয়েছে।");await loadAdminWithdrawals()}catch(e){message("আপডেট হয়নি: "+e.message,true)}}
 $("refreshWithdrawals").onclick=loadAdminWithdrawals;
 </script>
 </body>
